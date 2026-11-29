@@ -107,7 +107,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
           <tr><td>Day 1</td><td>Legs · front squat</td></tr>
           <tr><td>Day 2</td><td id="wk2">Mobility, easy run or sport</td></tr>
           <tr><td>Day 3</td><td id="wk3">Rings · muscle-ups, pull-ups and ring dips</td></tr>
-          <tr><td>Day 4</td><td id="wk4">Optional conditioning · HIIT or a library Engine workout</td></tr>
+          <tr><td>Day 4</td><td id="wk4">Speed and agility, then a Norwegian 4×4</td></tr>
           <tr><td>Day 5</td><td id="wk5">Kettlebells · a library Functional workout + carries</td></tr>
           <tr><td>Day 6</td><td>Run or sport, optional library Engine workout</td></tr>
           <tr><td>Day 7</td><td>Sport or easy</td></tr>
@@ -122,7 +122,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
       <div class="card">
         <h3>Principles</h3>
         <ul>
-          <li><b>Keep it simple:</b> three sessions carry the program. Conditioning is a bonus, not a requirement.</li>
+          <li><b>Speed:</b> Day 4 sprints and agility are for tennis. Go all-out on every rep and rest fully; it is not a fitness session until the 4×4.</li>
           <li><b>Ring day:</b> muscle-ups first while you're fresh. When every set of pull-ups or ring dips hits the top of the range, add a little weight or slow the reps down.</li>
           <li><b>Knees and hamstrings:</b> Nordics on Day 1 every week, plus reverse Nordics or sissy squats.</li>
           <li><b>Daily:</b> some mobility and handstand work, outside the main sessions.</li>
@@ -137,7 +137,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
 <script>
 (function(){
   var WEEKS=8, DOW=["1","2","3","4","5","6","7"];
-  var EFFORT={1:"Build · stop 3 reps short of failure",2:"Build · stop 2 reps short",3:"Build · stop 1 rep short",4:"Deload · half the sets, same weights, easy. Skip the conditioning or make it an easy swim.",5:"Build · stop 3 reps short",6:"Build · stop 2 reps short",7:"Build · stop 1 rep short",8:"Top sets · work up to a hard set of 5 on front squat, weighted pull-ups and weighted dips"};
+  var EFFORT={1:"Build · stop 3 reps short of failure",2:"Build · stop 2 reps short",3:"Build · stop 1 rep short",4:"Deload · half the sets, same weights, easy. Day 4: half the sprints and 2 intervals of the 4×4.",5:"Build · stop 3 reps short",6:"Build · stop 2 reps short",7:"Build · stop 1 rep short",8:"Top sets · work up to a hard set of 5 on front squat, weighted pull-ups and weighted dips"};
   var HIIT={1:"Norwegian 4×4: 4 × 4 min at 85–95% max HR, 3 min easy (run or assault bike)",5:"Norwegian 4×4: 4 × 4 min at 85–95% max HR, 3 min easy (run or assault bike)",2:"Tabata: 4 blocks of 20 s on / 10 s off × 8 (bike or KB)",6:"Tabata: 4 blocks of 20 s on / 10 s off × 8 (bike or KB)",3:"Sprints: 8 × 20–30 s hard, full recovery",7:"Sprints: 8 × 20–30 s hard, full recovery",4:"Deload: 20–30 min easy swim",8:"Swim intervals: 10 × 50 m hard, 30 s rest"};
   // rows: [tag, A-week name, B-week name (null = same), sets × reps, note]
   var D={
@@ -163,8 +163,12 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
       ["ss3","Face pulls",null,"3 × 12–15"],
       ["ss4","Hanging leg raises",null,"3 × 10–15"],
       ["ss4","Med-ball rotational throws",null,"3 × 5/side"]]},
-    "4":{t:"Conditioning (optional)",fn:function(w){return [
-      ["run",HIIT[w],null,"20 min","Optional. Or any library Engine workout. Skip it if you're still sore or have a big game on Day 6."]]}},
+    "4":{t:"Speed + Norwegian 4×4",fn:function(w){var dl=w===4;return [
+      ["acc","Warm-up: easy jog, skips, A-skips, leg swings, 2 build-up runs",null,"8 min"],
+      ["pow","Sprints, 10–30 m, walk back + 1 min rest",null,dl?"4 sprints":"6–8 sprints"],
+      ["pow","Lateral shuffles + crossover runs, 10 m each way",null,dl?"2 rounds":"4 rounds"],
+      ["pow","5-10-5 shuttle (pro agility)",null,dl?"2 reps":"4 reps"],
+      ["run","Norwegian 4×4: 4 min at 85–95% max HR, 3 min easy (run or assault bike)",null,dl?"2 intervals":"4 intervals","Sprints and agility first while you're fresh, then the 4×4."]]}},
     "5":{t:"Kettlebells",text:function(w){var carry="<p style=\"margin-top:10px\"><b>Finish:</b> carries, 2–3 × 30–40 m. Farmers or suitcase carry; suitcase is better for core and anti-rotation.</p>";return (w===4
       ? "<p>Deload week: pick a lighter <a href=\"../library/\">Functional</a> workout, with lighter bells and fewer rounds.</p>"
       : "<p>Pick any <a href=\"../library/\">Workout Library</a> Functional workout.</p><ul class=\"plain\"><li>Lean towards ones with hinge and power: swings, cleans, snatches.</li><li>Big match or round on Day 6? Pick a lighter one.</li></ul>")+carry;}},
@@ -199,7 +203,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
       : "<p>Pick any <a href=\"../library/\">Workout Library</a> Functional workout.</p><ul class=\"plain\"><li>Lean towards ones with hinge and power: swings, cleans, snatches.</li><li>Big match or round on Day 6? Pick a lighter one.</li></ul>";}}
   };
   var MODES={
-    cl:{label:"LU-FFB",note:"Lower, upper (rings), functional full body (KB), plus optional conditioning.",wk:{2:"Mobility, easy run or sport",3:"Rings · muscle-ups, pull-ups and ring dips",4:"Optional conditioning · HIIT or a library Engine workout",5:"Kettlebells · a library Functional workout + carries"},top:"front squat, then max-rep sets of pull-ups and ring dips"},
+    cl:{label:"LU-FFB",note:"Lower, upper (rings), speed + 4×4, functional full body (KB).",wk:{2:"Mobility, easy run or sport",3:"Rings · muscle-ups, pull-ups and ring dips",4:"Speed and agility, then a Norwegian 4×4",5:"Kettlebells · a library Functional workout + carries"},top:"front squat, then max-rep sets of pull-ups and ring dips"},
     wt:{label:"LPP-FFB",note:"Legs, push, pull, HIIT with handstands, functional full body (KB and rings).",wk:{2:"Push · bench, OHP, weighted dips",3:"Pull · weighted pull-ups, rows",4:"HIIT + handstands, or a library Engine workout",5:"KB + rings · a library Functional workout"},top:"front squat, bench, OHP and weighted pull-ups"}
   };
   var mode=store("alg-ver"); if(!MODES[mode]) mode="cl";
