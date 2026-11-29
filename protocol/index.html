@@ -105,7 +105,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
         <div class="tbl"><table>
           <tr><th>Day</th><th>Session</th></tr>
           <tr><td>Day 1</td><td>Legs · front squat</td></tr>
-          <tr><td>Day 2</td><td id="wk2">Mobility, easy run or sport</td></tr>
+          <tr><td>Day 2</td><td id="wk2">Core, handstands + Norwegian 4×4 or swim intervals</td></tr>
           <tr><td>Day 3</td><td id="wk3">Rings · muscle-ups, pull-ups and ring dips</td></tr>
           <tr><td>Day 4</td><td id="wk4">Speed and agility, then a Norwegian 4×4</td></tr>
           <tr><td>Day 5</td><td id="wk5">Kettlebells · a library Functional workout + carries</td></tr>
@@ -151,7 +151,11 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
       ["acc","Reverse Nordics","Sissy squats","3 × 6–10"],
       ["acc","Calf raises",null,"3 × 12–15"],
       ["acc","Copenhagen plank",null,"3 × 20–30 s/side"]]},
-    "2":{t:"Mobility or easy",text:function(){return "<p>20–30 min of mobility or yoga, an easy run, or sport. Keep it easy: your legs are recovering from Day 1.</p>";}},
+    "2":{t:"Core, handstands + 4×4",fn:function(w){var dl=w===4;return [
+      ["skill","Handstands: wall holds, kick-ups, freestanding attempts",null,"10 min"],
+      ["acc","Core: hollow hold, side plank, ab wheel or dragon flags, back extension",null,dl?"2 rounds":"3 rounds"],
+      ["run","Norwegian 4×4 (bike or rower), or swim intervals 10 × 50 m hard, 30 s rest",null,dl?"2 intervals":"4 intervals","Bike, rower or pool, not running: your hamstrings are still recovering from Day 1's Nordics."],
+      ["acc","Mobility: hips, hamstrings, thoracic spine",null,"10 min"]]}},
     "3":{t:"Rings",rows:[
       ["acc","Warm-up: hangs, scap pull-ups and push-ups, ring support hold",null,"6 min"],
       ["skill","Muscle-ups (quality reps, fresh)",null,"5 × 3"],
@@ -203,7 +207,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
       : "<p>Pick any <a href=\"../library/\">Workout Library</a> Functional workout.</p><ul class=\"plain\"><li>Lean towards ones with hinge and power: swings, cleans, snatches.</li><li>Big match or round on Day 6? Pick a lighter one.</li></ul>";}}
   };
   var MODES={
-    cl:{label:"Summer",note:"Lower, upper (rings), speed + 4×4, functional full body (KB). Lean out, get faster, play tennis.",wk:{2:"Mobility, easy run or sport",3:"Rings · muscle-ups, pull-ups and ring dips",4:"Speed and agility, then a Norwegian 4×4",5:"Kettlebells · a library Functional workout + carries"},top:"front squat, then max-rep sets of pull-ups and ring dips"},
+    cl:{label:"Summer",note:"Lower, upper (rings), speed + 4×4, functional full body (KB). Lean out, get faster, play tennis.",wk:{2:"Core, handstands + Norwegian 4×4 or swim intervals",3:"Rings · muscle-ups, pull-ups and ring dips",4:"Speed and agility, then a Norwegian 4×4",5:"Kettlebells · a library Functional workout + carries"},top:"front squat, then max-rep sets of pull-ups and ring dips"},
     wt:{label:"Winter",note:"Legs, push, pull, HIIT with handstands, functional full body (KB and rings). Build upper-body strength.",wk:{2:"Push · bench, OHP, weighted dips",3:"Pull · weighted pull-ups, rows",4:"HIIT + handstands, or a library Engine workout",5:"KB + rings · a library Functional workout"},top:"front squat, bench, OHP and weighted pull-ups"}
   };
   var mode=store("alg-ver"); if(!MODES[mode]) mode="cl";
