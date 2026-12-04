@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LULU · My Training Program</title>
+<meta name="description" content="LULU: lower, upper, lower, upper, with HIIT, a swim and a run.">
+<meta name="theme-color" content="#F3F2F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131218" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Training">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: day picker, one session card, then the week and all four sessions side by side. */
+:root{
+  --bg:#F3F2F8; --surface:#FFFFFF; --ink:#1C1A24; --muted:#615D70; --line:#DDDAE6;
+  --acc:#5B3CC4; --acc-bg:#ECE7FB; --prime:#8A6A00; --prime-bg:#FBF3CF; --cardio:#2F7A3E; --cardio-bg:#E1F2E3;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131218; --surface:#1C1A23; --ink:#ECEAF3; --muted:#A8A3B8; --line:#322F3D;
+  --acc:#B4A3F2; --acc-bg:#2A2342; --prime:#E8C95A; --prime-bg:#3A3215; --cardio:#8FD39D; --cardio-bg:#17331D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131218; --surface:#1C1A23; --ink:#ECEAF3; --muted:#A8A3B8; --line:#322F3D;
+  --acc:#B4A3F2; --acc-bg:#2A2342; --prime:#E8C95A; --prime-bg:#3A3215; --cardio:#8FD39D; --cardio-bg:#17331D; color-scheme:dark}
+body{margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:24px 56px;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:.01em;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:2.6rem} h2{font-size:1.55rem} h3{font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.eyebrow a{color:inherit;text-underline-offset:3px}
+.head{border-bottom:2px solid var(--ink);padding-bottom:14px;display:flex;flex-direction:column;gap:6px}
+.lede{margin:0;color:var(--muted);max-width:65ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+.pill{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-height:40px;padding:0 11px;font-weight:600}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.list{list-style:none;margin:10px 0 0;padding:0}
+.list li{padding:8px 0;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:8px}
+.list li:first-child{border-top:0}
+.tag{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:4px}
+.t-prime{background:var(--prime-bg);color:var(--prime)} .t-lift{background:var(--acc-bg);color:var(--acc)} .t-cardio{background:var(--cardio-bg);color:var(--cardio)}
+.note{font-size:.9rem;color:var(--muted);margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:12px}
+.tbl{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:7px 8px 7px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-top:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div class="eyebrow"><a href="../">My Training Program</a> · upper / lower</div>
+    <h1>LULU</h1>
+    <p class="lede">Two lower and two upper days, each opening with an athletic primer, plus HIIT, a swim and a run.</p>
+  </header>
+
+  <section class="card" aria-label="Choose a day">
+    <div class="eyebrow">Day</div>
+    <div class="row" id="days" style="margin-top:8px"></div>
+  </section>
+
+  <article class="card" id="session" aria-live="polite"></article>
+
+  <section>
+    <h2>The week</h2>
+    <div class="card" style="margin-top:12px">
+      <div class="tbl"><table id="week"></table></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sessions</h2>
+    <div class="grid" id="all"></div>
+  </section>
+</div>
+<script>
+(function(){
+  var S={
+    L1:{t:"Lower 1",prime:"Box jump",lifts:["Hack squat","Hyperextensions","Leg extensions","Seated leg curls","Standing calf raises","Cable crunch"]},
+    U1:{t:"Upper 1",prime:"Carries",lifts:["Dip","Chest-supported row","Side delt raises","Cable straight-arm pull-down","EZ bar preacher curl","Overhead triceps extensions"]},
+    L2:{t:"Lower 2",prime:"Lateral bounds",lifts:["RDL","BSS","Nordic curls","Reverse Nordic curls","Standing calf raises","Leg raise / reverse incline crunch"]},
+    U2:{t:"Upper 2",prime:"Rotations",lifts:["Pull-up","BB OHP","Incline press","Rear fly / face pull","Incline DB curl","Rope push-downs"]}
+  };
+  var WEEK=[["Mon","Upper 1","U1"],["Tue","HIIT / Swim",null],["Wed","Legs 2","L2"],["Thu","Upper 2","U2"],["Fri","HIIT",null],["Sat","Run",null],["Sun","Legs","L1"]];
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  var DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], today=DOW[new Date().getDay()];
+  var day=store("lulu-day"); if(!WEEK.some(function(w){return w[0]===day;})) day=today;
+  function list(k){var s=S[k];return '<ul class="list"><li><span class="tag t-prime">primer</span>'+esc(s.prime)+'</li>'+s.lifts.map(function(l){return '<li><span class="tag t-lift">lift</span>'+esc(l)+'</li>';}).join("")+'</ul>';}
+  function render(){
+    document.getElementById("days").innerHTML=WEEK.map(function(w){return '<button class="pill" data-d="'+w[0]+'" aria-pressed="'+(w[0]===day)+'"'+(w[0]===today?' title="Today"':'')+'>'+w[0]+'</button>';}).join("");
+    var w=WEEK.filter(function(x){return x[0]===day;})[0];
+    var h='<div class="eyebrow">'+w[0]+(w[0]===today?' · Today':'')+'</div><h2>'+esc(w[2]?S[w[2]].t:w[1])+'</h2>';
+    h+= w[2] ? list(w[2]) : '<ul class="list"><li><span class="tag t-cardio">cardio</span>'+esc(w[1])+'</li></ul>';
+    document.getElementById("session").innerHTML=h;
+  }
+  document.getElementById("days").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;day=b.dataset.d;store("lulu-day",day);render();});
+  document.getElementById("week").innerHTML='<tr><th>Day</th><th>Session</th></tr>'+WEEK.map(function(w){return '<tr><td>'+w[0]+'</td><td>'+esc(w[1])+(w[2]?' ('+w[2]+')':'')+'</td></tr>';}).join("");
+  document.getElementById("all").innerHTML=["L1","U1","L2","U2"].map(function(k){return '<div class="card"><h3>'+k+' · '+esc(S[k].t)+'</h3>'+list(k)+'</div>';}).join("");
+  render();
+})();
+</script>
+</body>
+</html>
