@@ -50,6 +50,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .list li:first-child{border-top:0}
 .tag{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:4px}
 .t-prime{background:var(--prime-bg);color:var(--prime)} .t-lift{background:var(--acc-bg);color:var(--acc)} .t-cardio{background:var(--cardio-bg);color:var(--cardio)}
+.nm{flex:1;min-width:0}
+.rx{font-family:var(--f-num);font-size:.8rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .note{font-size:.9rem;color:var(--muted);margin:10px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:12px}
 .tbl{overflow-x:auto;margin-top:8px}
@@ -78,6 +80,15 @@ th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
     <div class="card" style="margin-top:12px">
       <div class="tbl"><table id="week"></table></div>
     </div>
+    <div class="card" style="margin-top:12px">
+      <h3>Progression</h3>
+      <ul style="margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px">
+        <li><b>Main lifts</b> (hack squat, dips, RDL, pull-ups): stop 1–2 reps short of failure. When every set hits the top of the range, add weight.</li>
+        <li><b>Accessories:</b> about 1 rep short of failure, controlled, 60–90 s rest.</li>
+        <li><b>Primers:</b> fresh and fast. End the set if speed drops.</li>
+        <li><b>Every 4th week:</b> half the sets.</li>
+      </ul>
+    </div>
   </section>
 
   <section>
@@ -88,17 +99,18 @@ th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
 <script>
 (function(){
   var S={
-    L1:{t:"Lower 1",prime:"Box jump",lifts:["Hack squat","Hyperextensions","Leg extensions","Seated leg curls","Standing calf raises","Cable crunch"]},
-    U1:{t:"Upper 1",prime:"Carries",lifts:["Dip","Chest-supported row","Side delt raises","Cable straight-arm pull-down","EZ bar preacher curl","Overhead triceps extensions"]},
-    L2:{t:"Lower 2",prime:"Lateral bounds",lifts:["RDL","BSS","Nordic curls","Reverse Nordic curls","Standing calf raises","Leg raise / reverse incline crunch"]},
-    U2:{t:"Upper 2",prime:"Rotations",lifts:["Pull-up","BB OHP","Incline press","Rear fly / face pull","Incline DB curl","Rope push-downs"]}
+    L1:{t:"Lower 1",prime:["Box jump","3 × 3–5"],lifts:[["Hack squat","4 × 6–8"],["Hyperextensions","3 × 10–15"],["Leg extensions","3 × 10–15"],["Seated leg curls","3 × 10–12"],["Standing calf raises","3 × 12–15"],["Cable crunch","3 × 10–15"]]},
+    U1:{t:"Upper 1",prime:["Carries","3 × 30–40 m"],lifts:[["Dip (weighted)","4 × 6–10"],["Chest-supported row","4 × 8–10"],["Side delt raises","3 × 12–15"],["Cable straight-arm pull-down","3 × 10–12"],["EZ bar preacher curl","2–3 × 10–12"],["Overhead triceps extensions","2–3 × 10–12"]]},
+    L2:{t:"Lower 2",prime:["Lateral bounds","3 × 3/side"],lifts:[["RDL","4 × 6–8"],["BSS","3 × 8–10/leg"],["Nordic curls","3 × 3–6"],["Reverse Nordic curls","3 × 6–10"],["Standing calf raises","3 × 12–15"],["Leg raise / reverse incline crunch","3 × 10–15"]]},
+    U2:{t:"Upper 2",prime:["Med-ball rotational throws","3 × 5/side"],lifts:[["Pull-up (weighted)","4 × 5–8"],["BB OHP","3 × 6–8"],["Incline press","3 × 8–10"],["Rear fly / face pull","3 × 12–15"],["Incline DB curl","2–3 × 10–12"],["Rope push-downs","2–3 × 10–12"]]}
   };
   var WEEK=[["Mon","Upper 1","U1"],["Tue","HIIT / Swim",null],["Wed","Legs 2","L2"],["Thu","Upper 2","U2"],["Fri","HIIT",null],["Sat","Run",null],["Sun","Legs","L1"]];
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
   var DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], today=DOW[new Date().getDay()];
   var day=store("lulu-day"); if(!WEEK.some(function(w){return w[0]===day;})) day=today;
-  function list(k){var s=S[k];return '<ul class="list"><li><span class="tag t-prime">primer</span>'+esc(s.prime)+'</li>'+s.lifts.map(function(l){return '<li><span class="tag t-lift">lift</span>'+esc(l)+'</li>';}).join("")+'</ul>';}
+  function item(tag,cls,x){return '<li><span class="tag '+cls+'">'+tag+'</span><span class="nm">'+esc(x[0])+'</span><span class="rx">'+esc(x[1])+'</span></li>';}
+  function list(k){var s=S[k];return '<ul class="list">'+item("primer","t-prime",s.prime)+s.lifts.map(function(l){return item("lift","t-lift",l);}).join("")+'</ul>';}
   function render(){
     document.getElementById("days").innerHTML=WEEK.map(function(w){return '<button class="pill" data-d="'+w[0]+'" aria-pressed="'+(w[0]===day)+'"'+(w[0]===today?' title="Today"':'')+'>'+w[0]+'</button>';}).join("");
     var w=WEEK.filter(function(x){return x[0]===day;})[0];
