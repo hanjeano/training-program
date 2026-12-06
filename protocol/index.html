@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Protocol · My Training Program</title>
-<meta name="description" content="The Protocol: legs, push, pull, HIIT and handstands, KB and rings. 60-minute sessions over 8 weeks.">
+<meta name="description" content="The Protocol: three full-body strength days, two HIIT days, a long run, and tennis whenever it fits. 8-week cycle.">
 <meta name="theme-color" content="#F5F2F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#151213" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -80,16 +80,13 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
 <body>
 <div class="wrap">
   <header class="head">
-    <div class="eyebrow"><a href="../">My Training Program</a> · 8 weeks · 7-day cycle</div>
+    <div class="eyebrow"><a href="../">My Training Program</a> · 8 weeks · 3 full-body days</div>
     <h1>The Protocol</h1>
-    <p class="lede">Heavy legs every week, in two versions. Summer: lower, upper on rings, speed and kettlebells, with room for tennis. Winter: legs, push, pull and kettlebells, for building upper-body strength. Everything else is for sport, running and moving well. <a href="../food.html">Food principles →</a></p>
+    <p class="lede">Three full-body strength days, each with one lower lift, one push and one pull, plus an athletic primer. HIIT or a Functional workout between them, an easy long run to end the week, and tennis on any non-lifting day. <a href="../food.html">Food principles →</a></p>
   </header>
 
   <section class="card picker" aria-label="Choose a session">
-    <div class="eyebrow">Version</div>
-    <div class="row" id="modes"></div>
-    <p class="note" id="mode-note"></p>
-    <div class="eyebrow" style="margin-top:4px">Week</div>
+    <div class="eyebrow">Week</div>
     <div class="row" id="weeks"></div>
     <div class="eyebrow" style="margin-top:4px">Day</div>
     <div class="row" id="days"></div>
@@ -104,31 +101,31 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
         <h3>Week</h3>
         <div class="tbl"><table>
           <tr><th>Day</th><th>Session</th></tr>
-          <tr><td>Day 1</td><td>Legs · front squat</td></tr>
-          <tr><td>Day 2</td><td id="wk2">Core, handstands + 4×4, swim intervals or Zone 2</td></tr>
-          <tr><td>Day 3</td><td id="wk3">Rings · muscle-ups, pull-ups and ring dips</td></tr>
-          <tr><td>Day 4</td><td id="wk4">Speed and agility, then a Norwegian 4×4</td></tr>
-          <tr><td>Day 5</td><td id="wk5">Kettlebells · a library Functional workout + carries</td></tr>
-          <tr><td>Day 6</td><td>Run or sport, optional library Engine workout</td></tr>
-          <tr><td>Day 7</td><td>Sport or easy</td></tr>
+          <tr><td>Mon</td><td>Day 1 · front squat, dips, pull-ups</td></tr>
+          <tr><td>Tue</td><td>HIIT (bike or swim) or a Functional workout</td></tr>
+          <tr><td>Wed</td><td>Day 2 · RDL, OHP, chin-ups</td></tr>
+          <tr><td>Thu</td><td>HIIT (sprints, bike or swim) or a Functional workout</td></tr>
+          <tr><td>Fri</td><td>Day 3 · BSS + pistols, incline press, incline row</td></tr>
+          <tr><td>Sat</td><td>Easy long run, or tennis</td></tr>
+          <tr><td>Sun</td><td>Rest, or optional Day 4</td></tr>
         </table></div>
-        <p class="note" style="margin-top:8px">Run the days in order, starting Day 1 on whatever day suits you. Put anything hard on Day 6 and keep Day 7 easy, because legs come first on Day 1. <b>Every day:</b> some mobility and handstand work.</p>
+        <p class="note" style="margin-top:8px"><b>Tennis</b> fits on any non-lifting day. When you play, it replaces the long run or Day 4, never your rest day. <b>Every morning:</b> some mobility and handstands.</p>
       </div>
       <div class="card">
         <h3>Progression</h3>
         <div class="tbl"><table id="prog"></table></div>
-        <p class="note" style="margin-top:8px">A weeks are 1, 3, 5, 7 and B weeks are 2, 4, 6, 8. When every set hits the top of the rep range, add load next time: 2.5 kg upper, 5 kg lower. After week 8, start again at week 1 with your new weights.</p>
+        <p class="note" style="margin-top:8px">When every set hits the top of the rep range, add load next time: 2.5 kg upper, 5 kg lower. After week 8, start again at week 1 with your new weights.</p>
       </div>
       <div class="card">
         <h3>Principles</h3>
         <ul>
-          <li><b>Speed:</b> Day 4 sprints and agility are for tennis. Go all-out on every rep and rest fully; it is not a fitness session until the 4×4.</li>
-          <li><b>Ring day:</b> muscle-ups first while you're fresh. When every set of pull-ups or ring dips hits the top of the range, add a little weight or slow the reps down.</li>
-          <li><b>Knees and hamstrings:</b> Nordics on Day 1 every week, plus reverse Nordics or sissy squats.</li>
-          <li><b>Daily:</b> some mobility and handstand work, outside the main sessions.</li>
-          <li><b>Rotation for sport:</b> med-ball rotational throws paired with leg raises at the end of ring day.</li>
-          <li><b>Leg day pairs:</b> A weeks are front squat, walking lunges and RDL. B weeks are hack squat, Bulgarian split squats and hyperextensions.</li>
-          <li><b>Accessories:</b> 1–2 reps short of failure, controlled.</li>
+          <li><b>Every lifting day:</b> one lower lift, one push, one pull, then knee or hamstring work and core. Primer first, fresh and fast.</li>
+          <li><b>Hamstrings:</b> Nordics on Day 1, so Tuesday's intervals are bike or swim, not sprints. Sprints belong on Thursday.</li>
+          <li><b>Functional option:</b> any HIIT day can be a library Functional workout instead. On Tuesday, pick one light on hinging (thrusters, presses, rows, carries).</li>
+          <li><b>Spine-friendly:</b> front squat, RDL and single-leg work. No back squat or heavy deadlift.</li>
+          <li><b>Long run:</b> 45–60 min, easy. Skip it in weeks with two or more tennis sessions.</li>
+          <li><b>Skills:</b> 3–5 easy muscle-ups before the pull-ups on Day 1; handstands on Day 4 or every morning.</li>
+          <li><b>Rest:</b> keep one full rest day a week.</li>
         </ul>
       </div>
     </div>
@@ -136,121 +133,81 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
 </div>
 <script>
 (function(){
-  var WEEKS=8, DOW=["1","2","3","4","5","6","7"];
-  var EFFORT={1:"Build · stop 3 reps short of failure",2:"Build · stop 2 reps short",3:"Build · stop 1 rep short",4:"Deload · half the sets, same weights, easy. Day 4: half the sprints and 2 intervals of the 4×4.",5:"Build · stop 3 reps short",6:"Build · stop 2 reps short",7:"Build · stop 1 rep short",8:"Top sets · work up to a hard set of 5 on front squat, weighted pull-ups and weighted dips"};
-  var HIIT={1:"Norwegian 4×4: 4 × 4 min at 85–95% max HR, 3 min easy (run or assault bike)",5:"Norwegian 4×4: 4 × 4 min at 85–95% max HR, 3 min easy (run or assault bike)",2:"Tabata: 4 blocks of 20 s on / 10 s off × 8 (bike or KB)",6:"Tabata: 4 blocks of 20 s on / 10 s off × 8 (bike or KB)",3:"Sprints: 8 × 20–30 s hard, full recovery",7:"Sprints: 8 × 20–30 s hard, full recovery",4:"Deload: 20–30 min easy swim",8:"Swim intervals: 10 × 50 m hard, 30 s rest"};
-  // rows: [tag, A-week name, B-week name (null = same), sets × reps, note]
+  var WEEKS=8, DOW=["1","2","3","4","5","6","7"], DN={"1":"Mon","2":"Tue","3":"Wed","4":"Thu","5":"Fri","6":"Sat","7":"Sun"};
+  var EFFORT={1:"Build · stop 3 reps short of failure",2:"Build · stop 2 reps short",3:"Build · stop 1 rep short",4:"Deload · half the sets, same weights, easy. HIIT days: half the intervals.",5:"Build · stop 3 reps short",6:"Build · stop 2 reps short",7:"Build · stop 1 rep short",8:"Top sets · work up to a hard set of 5 on front squat, RDL, OHP and weighted pull-ups"};
+  // rows: [tag, name, unused, sets × reps, note]
   var D={
-    "1":{t:"Legs",rows:[
+    "1":{t:"Day 1 · Front squat, dips, pull-ups",rows:[
       ["acc","Warm-up: bike or jump rope, leg swings, deep squat",null,"8 min"],
-      ["pow","Box jumps","Lateral bounds","3 × 3–5"],
-      ["main","Front squat","Hack squat","4 × 6–8"],
-      ["main","RDL","Loaded hyperextension","3 × 8–10"],
-      ["main","Walking lunges","Bulgarian split squat","3 × 10–12/leg\nor 200 m BW","","3 × 8–10/leg"],
+      ["pow","Box jumps",null,"3 × 3–5"],
+      ["skill","Muscle-ups (easy, perfect reps)",null,"3–5 reps"],
+      ["main","Front squat",null,"4 × 6–8"],
+      ["main","Dips",null,"3 × 6–10"],
+      ["main","Pull-ups",null,"3 × 6–10"],
       ["acc","Nordic curls",null,"3 × 3–6"],
-      ["acc","Reverse Nordics","Sissy squats","3 × 6–10"],
+      ["acc","Crunches",null,"3 × 10–15"]]},
+    "2":{t:"HIIT",fn:function(w){var dl=w===4;return [
+      ["run","Norwegian 4×4 on assault bike (4 min at 85–95% max HR, 3 min easy), or swim intervals 10 × 50 m hard, 30 s rest",null,dl?"Half":"25–30 min","Bike or swim only: your hamstrings are recovering from yesterday's Nordics."],
+      ["acc","Optional: a library Functional workout, light on hinging (thrusters, presses, rows, carries)",null,"20–30 min"]]}},
+    "3":{t:"Day 2 · RDL, OHP, chin-ups",rows:[
+      ["acc","Warm-up: bike or jump rope, hip hinges, band pull-aparts",null,"8 min"],
+      ["pow","Med-ball rotational throws",null,"3 × 5/side"],
+      ["main","RDL",null,"4 × 6–8"],
+      ["main","BB overhead press",null,"3 × 6–8"],
+      ["main","Chin-ups",null,"3 × 6–10"],
+      ["acc","Sissy squats or reverse Nordics",null,"3 × 6–10"],
+      ["acc","Obliques (side plank, Pallof press or woodchops)",null,"3 × 10–15/side"]]},
+    "4":{t:"HIIT",fn:function(w){var dl=w===4;return [
+      ["run","Sprints (8 × 20–30 s hard, full recovery), assault bike intervals, or swim intervals",null,dl?"Half":"20–25 min","Sprints belong here, not on Tuesday."],
+      ["acc","Optional: any library Functional workout",null,"20–30 min"]]}},
+    "5":{t:"Day 3 · Single-leg, incline press, incline row",rows:[
+      ["acc","Warm-up: bike or jump rope, lunges, scap push-ups",null,"8 min"],
+      ["pow","Carries (farmers or suitcase)",null,"3 × 30–40 m"],
+      ["main","Bulgarian split squats",null,"2 × 8–10/leg"],
+      ["main","Pistols",null,"2 × 5–8/leg"],
+      ["main","Incline DB bench",null,"3 × 6–10"],
+      ["main","Chest-supported incline DB row",null,"3 × 8–10"],
       ["acc","Calf raises",null,"3 × 12–15"],
-      ["acc","Copenhagen plank",null,"3 × 20–30 s/side"]]},
-    "2":{t:"Core, handstands + 4×4",fn:function(w){var dl=w===4;return [
-      ["skill","Handstands: wall holds, kick-ups, freestanding attempts",null,"10 min"],
-      ["acc","Core: hollow hold, side plank, ab wheel or dragon flags, back extension",null,dl?"2 rounds":"3 rounds"],
-      ["run","Pick one: Norwegian 4×4 (bike or rower), swim intervals 10 × 50 m hard with 30 s rest, or 30 min Zone 2",null,dl?"Half":"25–30 min","Bike, rower or pool for the hard options, not running: your hamstrings are still recovering from Day 1's Nordics. Zone 2 can be an easy run."],
-      ["acc","Mobility: hips, hamstrings, thoracic spine",null,"10 min"]]}},
-    "3":{t:"Rings",rows:[
-      ["acc","Warm-up: hangs, scap pull-ups and push-ups, ring support hold",null,"6 min"],
-      ["skill","Muscle-ups (quality reps, fresh)",null,"5 × 3"],
-      ["ss1","Pull-ups",null,"3 × 6–10"],
-      ["ss1","Ring dips",null,"3 × 8–12"],
-      ["ss2","Ring push-ups",null,"3 × 8–12"],
-      ["ss2","Ring rows",null,"3 × 8–10"],
-      ["ss3","HS / Pike push-ups",null,"3 × 5–8"],
-      ["ss3","Face pulls",null,"3 × 12–15"],
-      ["ss4","Hanging leg raises",null,"3 × 10–15"],
-      ["ss4","Med-ball rotational throws",null,"3 × 5/side"]]},
-    "4":{t:"Speed + Norwegian 4×4",fn:function(w){var dl=w===4;return [
-      ["acc","Warm-up: easy jog, skips, A-skips, leg swings, 2 build-up runs",null,"8 min"],
-      ["pow","Sprints, 10–30 m, walk back + 1 min rest",null,dl?"4 sprints":"6–8 sprints"],
-      ["pow","Lateral shuffles + crossover runs, 10 m each way",null,dl?"2 rounds":"4 rounds"],
-      ["pow","5-10-5 shuttle (pro agility)",null,dl?"2 reps":"4 reps"],
-      ["run","Norwegian 4×4: 4 min at 85–95% max HR, 3 min easy (run or assault bike)",null,dl?"2 intervals":"4 intervals","Sprints and agility first while you're fresh, then the 4×4."]]}},
-    "5":{t:"Kettlebells",text:function(w){var carry="<p style=\"margin-top:10px\"><b>Finish:</b> carries, 2–3 × 30–40 m. Farmers or suitcase carry; suitcase is better for core and anti-rotation.</p>";return (w===4
-      ? "<p>Deload week: pick a lighter <a href=\"../library/\">Functional</a> workout, with lighter bells and fewer rounds.</p>"
-      : "<p>Pick any <a href=\"../library/\">Workout Library</a> Functional workout.</p><ul class=\"plain\"><li>Lean towards ones with hinge and power: swings, cleans, snatches.</li><li>Big match or round on Day 6? Pick a lighter one.</li></ul>")+carry;}},
-    "6":{t:"Run or sport",text:function(){return "<p>Run or play. If you want more, add one library <a href=\"../library/\">Engine</a> workout today rather than on Day 7.</p>";}},
-    "7":{t:"Sport or easy",text:function(){return "<p>Sport, a walk or some mobility. Keep it easy: legs come first on Day 1.</p>";}}
+      ["acc","Hanging leg raises",null,"3 × 10–15"]]},
+    "6":{t:"Easy long run, or tennis",text:function(){return "<p>45–60 minutes, easy enough to chat. Skip it in weeks with two or more tennis sessions, and play instead.</p>";}},
+    "7":{t:"Rest, or optional Day 4",text:function(){return "<p>Take the day off, or do an easy optional session. Keep one full rest day each week.</p><ul class=\"plain\"><li>Arms: curls and triceps</li><li>Side delt raises and face pulls</li><li>Calves</li><li>A light library <a href=\"../library/\">Functional</a> workout, or mobility</li><li>Handstands</li></ul>";}}
   };
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
   var wk=parseInt(store("alg-week"),10); if(!(wk>=1&&wk<=WEEKS)) wk=1;
-  var day=store("alg-day"); if(DOW.indexOf(day)<0) day="1";
-  var W={
-    "2":{t:"Push",rows:[
-      ["acc","Warm-up: band pull-aparts, scap push-ups, light presses",null,"6 min"],
-      ["skill","Handstand holds (no HSPU today)",null,"5 min"],
-      ["main","Bench press",null,"4 × 6–8"],
-      ["main","Overhead press",null,"3 × 6–8"],
-      ["main","Weighted dips",null,"3 × 6–10"],
-      ["acc","Side delt raises + triceps",null,"3 × 12–15 + 10–12"],
-      ["acc","Med-ball rotational throws + Pallof press or woodchops",null,"3 × 5/side + 10/side"]]},
-    "3":{t:"Pull",rows:[
-      ["acc","Warm-up: hangs, scap pull-ups, band rows",null,"6 min"],
-      ["skill","Muscle-up practice",null,"6–8 min"],
-      ["main","Weighted pull-ups","Weighted chin-ups","4 × 5–8"],
-      ["main","Chest-supported row","Barbell or ring row","3 × 8–10"],
-      ["acc","Rear delts + biceps",null,"3 × 12–15 + 10–12"],
-      ["acc","Hanging leg raises + farmers or suitcase carry",null,"3 × 10–15 + 30–40 m"]]},
-    "4":{t:"HIIT + Handstands",fn:function(w){return [
-      ["skill","Handstands: kick-ups, freestanding attempts, tuck holds, HSPU progression",null,"15 min"],
-      ["run",HIIT[w],null,"20 min","Or swap for any library Engine workout."]]}},
-    "5":{t:"KB + Rings",text:function(w){return w===4
-      ? "<p>Deload week: pick a lighter <a href=\"../library/\">Functional</a> workout, with lighter bells and fewer rounds.</p>"
-      : "<p>Pick any <a href=\"../library/\">Workout Library</a> Functional workout.</p><ul class=\"plain\"><li>Lean towards ones with hinge and power: swings, cleans, snatches.</li><li>Big match or round on Day 6? Pick a lighter one.</li></ul>";}}
-  };
-  var MODES={
-    cl:{label:"Summer",note:"Lower, upper (rings), speed + 4×4, functional full body (KB). Lean out, get faster, play tennis.",wk:{2:"Core, handstands + 4×4, swim intervals or Zone 2",3:"Rings · muscle-ups, pull-ups and ring dips",4:"Speed and agility, then a Norwegian 4×4",5:"Kettlebells · a library Functional workout + carries"},top:"front squat, then max-rep sets of pull-ups and ring dips"},
-    wt:{label:"Winter",note:"Legs, push, pull, HIIT with handstands, functional full body (KB and rings). Build upper-body strength.",wk:{2:"Push · bench, OHP, weighted dips",3:"Pull · weighted pull-ups, rows",4:"HIIT + handstands, or a library Engine workout",5:"KB + rings · a library Functional workout"},top:"front squat, bench, OHP and weighted pull-ups"}
-  };
-  var mode=store("alg-ver"); if(!MODES[mode]) mode="cl";
-  function S(d){return (mode==="wt"&&W[d])||D[d];}
-  function eff(w){return w===8?"Top sets · work up to a hard set of 5 on "+MODES[mode].top:EFFORT[w];}
-
+  var todayIdx=String(((new Date().getDay()+6)%7)+1);
+  var day=store("fb-day"); if(DOW.indexOf(day)<0) day=todayIdx;
   function kind(w){return w===4?"dl":w===8?"top":"";}
   function renderPickers(){
-    var h="";Object.keys(MODES).forEach(function(m){h+='<button class="pill" data-m="'+m+'" aria-pressed="'+(m===mode)+'">'+MODES[m].label+'</button>';});
-    document.getElementById("modes").innerHTML=h;document.getElementById("mode-note").textContent=MODES[mode].note;
-    [2,3,4,5].forEach(function(n){document.getElementById("wk"+n).textContent=MODES[mode].wk[n];});
-    h="";
+    var h="";
     for(var w=1;w<=WEEKS;w++){var k=kind(w);h+='<button class="pill'+(k==="dl"?" wdl":k==="top"?" wtop":"")+'" data-w="'+w+'" aria-pressed="'+(w===wk)+'">W'+w+'</button>';}
     document.getElementById("weeks").innerHTML=h;
-    h="";DOW.forEach(function(d){h+='<button class="pill" data-d="'+d+'" aria-pressed="'+(d===day)+'" title="'+esc(S(d).t)+'">Day '+d+'</button>';});
+    h="";DOW.forEach(function(d){h+='<button class="pill" data-d="'+d+'" aria-pressed="'+(d===day)+'" title="'+esc(D[d].t)+'">'+DN[d]+'</button>';});
     document.getElementById("days").innerHTML=h;
   }
   function renderSession(){
-    var s=S(day), ab=wk%2?"A":"B", k=kind(wk);
-    var h='<div class="eyebrow">Week '+wk+' · Day '+day+'</div><h2>'+esc(s.t)+'</h2><div class="meta">';
-    h+='<span class="chip acc">'+ab+' week</span>';
+    var s=D[day], k=kind(wk);
+    var h='<div class="eyebrow">Week '+wk+' · '+DN[day]+(day===todayIdx?' · Today':'')+'</div><h2>'+esc(s.t)+'</h2><div class="meta">';
     if(k==="dl")h+='<span class="chip dl">Deload</span>'; if(k==="top")h+='<span class="chip top">Top sets</span>';
     h+='</div>';
     var rows=s.fn?s.fn(wk):s.rows;
     if(rows){
-      h+='<div class="effort">'+esc(eff(wk))+'</div>';
+      h+='<div class="effort">'+esc(EFFORT[wk])+'</div>';
       rows.forEach(function(r){
-        var name=(ab==="B"&&r[2])?r[2]:r[1], rx=(ab==="B"&&r[5])?r[5]:r[3];
-        if(name==="Loaded hyperextension") rx="3 × 10–15";
+        var rx=r[3];
         if(k==="dl"&&/^\d+ ×/.test(rx)) rx=rx.replace(/^(\d+)/,function(n){return Math.max(1,Math.ceil(n/2));});
-        h+='<div class="ex"><div class="nm"><span class="tag t-'+r[0]+'">'+({main:"main",pow:"power",acc:"acc",skill:"skill",run:"engine",ss1:"SS1",ss2:"SS2",ss3:"SS3",ss4:"SS4"})[r[0]]+'</span>'+esc(name)+'</div><div class="rx">'+esc(rx)+'</div>'+(r[4]?'<div class="sub">'+esc(r[4])+'</div>':'')+'</div>';
+        h+='<div class="ex"><div class="nm"><span class="tag t-'+r[0]+'">'+({main:"main",pow:"primer",acc:"acc",skill:"skill",run:"engine"})[r[0]]+'</span>'+esc(r[1])+'</div><div class="rx">'+esc(rx)+'</div>'+(r[4]?'<div class="sub">'+esc(r[4])+'</div>':'')+'</div>';
       });
     } else h+=s.text(wk);
     document.getElementById("session").innerHTML=h;
   }
   function renderProg(){
     var h='<tr><th>Week</th><th>Focus</th></tr>';
-    for(var w=1;w<=WEEKS;w++)h+='<tr class="'+kind(w)+'"><td class="num">'+w+' · '+(w%2?"A":"B")+'</td><td>'+esc(eff(w))+'</td></tr>';
+    for(var w=1;w<=WEEKS;w++)h+='<tr class="'+kind(w)+'"><td class="num">'+w+'</td><td>'+esc(EFFORT[w])+'</td></tr>';
     document.getElementById("prog").innerHTML=h;
   }
   document.getElementById("weeks").addEventListener("click",function(e){var b=e.target.closest("[data-w]");if(!b)return;wk=+b.dataset.w;store("alg-week",String(wk));renderPickers();renderSession();});
-  document.getElementById("modes").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)return;mode=b.dataset.m;store("alg-ver",mode);renderPickers();renderSession();renderProg();});
-  document.getElementById("days").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;day=b.dataset.d;store("alg-day",day);renderPickers();renderSession();});
+  document.getElementById("days").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;day=b.dataset.d;store("fb-day",day);renderPickers();renderSession();});
   renderPickers();renderSession();renderProg();
 })();
 </script>
