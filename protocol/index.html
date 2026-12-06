@@ -103,7 +103,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
           <tr><th>Day</th><th>Session</th></tr>
           <tr><td>Mon</td><td>Day 1 · front squat, dips, pull-ups</td></tr>
           <tr><td>Tue</td><td>HIIT (bike or swim) or a Functional workout</td></tr>
-          <tr><td>Wed</td><td>Day 2 · RDL, OHP, chin-ups</td></tr>
+          <tr><td>Wed</td><td>Day 2 · RDL, OHP, chin-ups (odd weeks) or wide-grip row (even weeks)</td></tr>
           <tr><td>Thu</td><td>HIIT (sprints, bike or swim) or a Functional workout</td></tr>
           <tr><td>Fri</td><td>Day 3 · BSS + pistols, incline press, incline row</td></tr>
           <tr><td>Sat</td><td>Easy long run, or tennis</td></tr>
@@ -149,14 +149,14 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     "2":{t:"HIIT",fn:function(w){var dl=w===4;return [
       ["run","Norwegian 4×4 on assault bike (4 min at 85–95% max HR, 3 min easy), or swim intervals 10 × 50 m hard, 30 s rest",null,dl?"Half":"25–30 min","Bike or swim only: your hamstrings are recovering from yesterday's Nordics."],
       ["acc","Optional: a library Functional workout, light on hinging (thrusters, presses, rows, carries)",null,"20–30 min"]]}},
-    "3":{t:"Day 2 · RDL, OHP, chin-ups",rows:[
+    "3":{t:"Day 2 · RDL, OHP, chin-ups / wide row",fn:function(w){return [
       ["acc","Warm-up: bike or jump rope, hip hinges, band pull-aparts",null,"8 min"],
       ["pow","Med-ball rotational throws",null,"3 × 5/side"],
       ["main","RDL",null,"4 × 6–8"],
       ["main","BB overhead press",null,"3 × 6–8"],
-      ["main","Chin-ups",null,"3 × 6–10"],
+      w%2?["main","Chin-ups (odd weeks)",null,"3 × 6–10"]:["main","Wide-grip row (even weeks): seated cable, chest-supported T-bar or barbell",null,"3 × 8–10","Elbows out at 45–60°, for upper back and rear delts."],
       ["acc","Sissy squats or reverse Nordics",null,"3 × 6–10"],
-      ["acc","Obliques (side plank, Pallof press or woodchops)",null,"3 × 10–15/side"]]},
+      ["acc","Obliques (side plank, Pallof press or woodchops)",null,"3 × 10–15/side"]];}},
     "4":{t:"HIIT",fn:function(w){var dl=w===4;return [
       ["run","Sprints (8 × 20–30 s hard, full recovery), assault bike intervals, or swim intervals",null,dl?"Half":"20–25 min","Sprints belong here, not on Tuesday."],
       ["acc","Optional: any library Functional workout",null,"20–30 min"]]}},
