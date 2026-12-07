@@ -101,7 +101,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
         <h3>Week</h3>
         <div class="tbl"><table>
           <tr><th>Day</th><th>Session</th></tr>
-          <tr><td>Mon</td><td>Day 1 · front squat, ring dips, ring pull-ups</td></tr>
+          <tr><td>Mon</td><td>Day 1 · front squat, dips, pull-ups</td></tr>
           <tr><td>Tue</td><td>HIIT (bike or swim) or a Functional workout</td></tr>
           <tr><td>Wed</td><td>Day 2 · RDL, OHP, weighted chin-ups (odd weeks) or wide-grip row (even weeks)</td></tr>
           <tr><td>Thu</td><td>HIIT (sprints, bike or swim) or a Functional workout</td></tr>
@@ -124,7 +124,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
           <li><b>Functional option:</b> any HIIT day can be a library Functional workout instead. On Tuesday, pick one light on hinging (thrusters, presses, rows, carries).</li>
           <li><b>Spine-friendly:</b> front squat, RDL and single-leg work. No back squat or heavy deadlift.</li>
           <li><b>Long run:</b> 45–60 min, easy. Skip it in weeks with two or more tennis sessions.</li>
-          <li><b>Skills:</b> 3–5 easy muscle-ups before ring dips and pull-ups on Day 1; handstands on Day 4 or every morning.</li>
+          <li><b>Skills:</b> 3–5 easy muscle-ups before the pull-ups on Day 1; handstands on Day 4 or every morning.</li>
           <li><b>Rest:</b> keep one full rest day a week.</li>
         </ul>
       </div>
@@ -134,16 +134,16 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
 <script>
 (function(){
   var WEEKS=8, DOW=["1","2","3","4","5","6","7"], DN={"1":"Mon","2":"Tue","3":"Wed","4":"Thu","5":"Fri","6":"Sat","7":"Sun"};
-  var EFFORT={1:"Build · stop 3 reps short of failure",2:"Build · stop 2 reps short",3:"Build · stop 1 rep short",4:"Deload · half the sets, same weights, easy. HIIT days: half the intervals.",5:"Build · stop 3 reps short",6:"Build · stop 2 reps short",7:"Build · stop 1 rep short",8:"Top sets · work up to a hard set of 5 on front squat, RDL, OHP and weighted chin-ups"};
+  var EFFORT={1:"Build · stop 3 reps short of failure",2:"Build · stop 2 reps short",3:"Build · stop 1 rep short",4:"Deload · half the sets, same weights, easy. HIIT days: half the intervals.",5:"Build · stop 3 reps short",6:"Build · stop 2 reps short",7:"Build · stop 1 rep short",8:"Top sets · work up to a hard set of 5 on front squat, RDL, OHP and weighted pull-ups"};
   // rows: [tag, name, unused, sets × reps, note]
   var D={
-    "1":{t:"Day 1 · Front squat, ring dips, ring pull-ups",rows:[
+    "1":{t:"Day 1 · Front squat, dips, pull-ups",rows:[
       ["acc","Warm-up: bike or jump rope, leg swings, deep squat",null,"8 min"],
       ["pow","Box jumps",null,"3 × 3–5"],
       ["skill","Muscle-ups (easy, perfect reps)",null,"3–5 reps"],
       ["main","Front squat",null,"4 × 6–8"],
-      ["main","Ring dips (add weight when all sets hit 10)",null,"3 × 6–10"],
-      ["main","Ring pull-ups (add weight when all sets hit 10)",null,"3 × 6–10"],
+      ["main","Dips",null,"3 × 6–10"],
+      ["main","Pull-ups",null,"3 × 6–10"],
       ["acc","Nordic curls",null,"3 × 3–6"],
       ["acc","Crunches",null,"3 × 10–15"]]},
     "2":{t:"HIIT",fn:function(w){var dl=w===4;return [
@@ -154,7 +154,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
       ["pow","Med-ball rotational throws",null,"3 × 5/side"],
       ["main","RDL",null,"4 × 6–8"],
       ["main","BB overhead press",null,"3 × 6–8"],
-      w%2?["main","Weighted chin-ups (odd weeks)",null,"3 × 5–8"]:["main","Wide-grip row (even weeks): seated cable, chest-supported T-bar or barbell",null,"3 × 8–10","Elbows out at 45–60°, for upper back and rear delts."],
+      w%2?["main","Weighted chin-ups (odd weeks)",null,"3 × 6–10"]:["main","Wide-grip row (even weeks): seated cable, chest-supported T-bar or barbell",null,"3 × 8–10","Elbows out at 45–60°, for upper back and rear delts."],
       ["acc","Sissy squats or reverse Nordics",null,"3 × 6–10"],
       ["acc","Obliques (side plank, Pallof press or woodchops)",null,"3 × 10–15/side"]];}},
     "4":{t:"HIIT",fn:function(w){var dl=w===4;return [
