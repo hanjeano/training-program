@@ -67,7 +67,8 @@ li::marker{color:var(--muted);font-family:var(--f-num);font-size:.85rem}
 .mac.sum{margin:10px 0 6px}
 .mac tr.grp td{font-family:var(--f-body);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:12px;border-top:0}
 .mac.sum td:first-child{color:var(--ink)}
-section.card>.meal:first-of-type{border-top:1px solid var(--line)}
+.meal-card h2 .tag{display:inline-block;font-family:var(--f-body);font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:4px;margin-left:8px;vertical-align:5px;background:var(--main-bg);color:var(--main)}
+.meal-card>span{display:block;color:var(--muted);font-size:.92rem;margin-top:4px}
 .head-links{display:flex;gap:14px;flex-wrap:wrap}
 </style>
 </head>
@@ -81,46 +82,33 @@ section.card>.meal:first-of-type{border-top:1px solid var(--line)}
     <div class="head-links"><a href="food.html">← Food principles</a><a href="./">All programs</a></div>
   </header>
 
-  <p class="lead">Go-to meals. Whole foods, a protein anchor in each.</p>
+  <p class="lead">Go-to meals. Grams of protein (P), carbs (C), fat (F) and fibre, rounded.</p>
 
-  <section class="card">
-    <h2>Breakfast</h2>
-    <p class="note" style="margin-top:4px">Grams of protein (P), carbs (C), fat (F) and fibre, rounded.</p>
-    <table class="mac sum"><thead><tr><th>Breakfast</th><th>P</th><th>C</th><th>F</th><th>kcal</th></tr></thead><tbody><tr><td>Overnight oats + blueberries</td><td>37</td><td>63</td><td>18</td><td>557</td></tr><tr><td>Overnight oats + blueberries, whey instead of nuts</td><td>46</td><td>60</td><td>10</td><td>510</td></tr><tr><td>Cooked oats + shake</td><td>39</td><td>67</td><td>15</td><td>540</td></tr><tr><td>Apple + shake</td><td>28</td><td>26</td><td>3</td><td>227</td></tr></tbody></table>
-      <div class="meal"><b>Overnight oats<span class="tag">Go-to</span></b><span>Overnight oats. Mix the base the night before and add fruit in the morning.</span><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Gourmet Greek low fat, 250 g</td><td>24</td><td>5</td><td>2</td><td>0</td><td>133</td></tr><tr><td>Oats, 50 g</td><td>7</td><td>30</td><td>4</td><td>5</td><td>188</td></tr><tr><td>Chia seeds, 1 tbsp (12 g)</td><td>2</td><td>5</td><td>4</td><td>4</td><td>58</td></tr><tr><td>Peanut butter or nuts, 16 g</td><td>4</td><td>4</td><td>8</td><td>1</td><td>95</td></tr><tr><td>Honey, 10 g</td><td>0</td><td>8</td><td>0</td><td>0</td><td>30</td></tr><tr><td>Almond milk, 50 ml</td><td>0</td><td>0</td><td>1</td><td>0</td><td>7</td></tr><tr class="tot"><td>Base</td><td>37</td><td>52</td><td>18</td><td>10</td><td>511</td></tr><tr class="grp"><td colspan="6">Add fruit</td></tr><tr class="opt"><td>Blueberries, 80 g</td><td>+1</td><td>+12</td><td>+0</td><td>+2</td><td>+46</td></tr><tr class="opt tot"><td>With blueberries</td><td>37</td><td>63</td><td>18</td><td>12</td><td>557</td></tr><tr class="opt"><td>Banana, 1 small (~100 g)</td><td>+1</td><td>+23</td><td>+0</td><td>+3</td><td>+89</td></tr><tr class="opt tot"><td>With banana</td><td>38</td><td>75</td><td>18</td><td>13</td><td>600</td></tr><tr class="opt"><td>Raspberries, 80 g</td><td>+1</td><td>+10</td><td>+1</td><td>+5</td><td>+42</td></tr><tr class="opt tot"><td>With raspberries</td><td>38</td><td>61</td><td>18</td><td>16</td><td>553</td></tr><tr class="grp"><td colspan="6">Variation</td></tr><tr class="opt"><td>Whey isolate, 15 g (½ scoop) instead of nuts</td><td>+9</td><td>−3</td><td>−8</td><td>−1</td><td>−46</td></tr><tr class="opt tot"><td>With blueberries, whey instead of nuts</td><td>46</td><td>60</td><td>10</td><td>11</td><td>510</td></tr></tbody></table></div>
-      <div class="meal"><b>Cooked oats<span class="tag">Warm</span></b><span>Oats cooked with water, topped with banana, nuts, honey and cinnamon, with a protein shake on the side.</span><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Oats, 50 g</td><td>7</td><td>30</td><td>4</td><td>5</td><td>188</td></tr><tr><td>Banana, 1 small (~100 g)</td><td>1</td><td>23</td><td>0</td><td>3</td><td>89</td></tr><tr><td>Nuts, 16 g</td><td>4</td><td>4</td><td>8</td><td>1</td><td>95</td></tr><tr><td>Honey, 10 g</td><td>0</td><td>8</td><td>0</td><td>0</td><td>30</td></tr><tr><td>Cinnamon, 1 tsp</td><td>0</td><td>2</td><td>0</td><td>1</td><td>6</td></tr><tr class="grp"><td colspan="6">Shake on the side</td></tr><tr><td>Whey isolate, 30 g (1 heaped scoop)</td><td>26</td><td>1</td><td>0</td><td>0</td><td>97</td></tr><tr><td>Almond milk, 250 ml</td><td>1</td><td>0</td><td>3</td><td>1</td><td>35</td></tr><tr class="tot"><td>Total</td><td>39</td><td>67</td><td>15</td><td>11</td><td>540</td></tr></tbody></table></div>
-      <div class="meal"><b>Apple + shake</b><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Apple, 1 medium (Pink Lady)</td><td>1</td><td>25</td><td>0</td><td>4</td><td>95</td></tr><tr><td>Whey isolate, 30 g (1 heaped scoop)</td><td>26</td><td>1</td><td>0</td><td>0</td><td>97</td></tr><tr><td>Almond milk, 250 ml</td><td>1</td><td>0</td><td>3</td><td>1</td><td>35</td></tr><tr class="tot"><td>Total</td><td>28</td><td>26</td><td>3</td><td>5</td><td>227</td></tr></tbody></table></div>
+  <section class="card meal-card">
+    <h2>Overnight oats<span class="tag">Go-to</span></h2>
+    <span>Mix the base the night before and add fruit in the morning.</span><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Gourmet Greek low fat, 250 g</td><td>24</td><td>5</td><td>2</td><td>0</td><td>133</td></tr><tr><td>Oats, 50 g</td><td>7</td><td>30</td><td>4</td><td>5</td><td>188</td></tr><tr><td>Chia seeds, 1 tbsp (12 g)</td><td>2</td><td>5</td><td>4</td><td>4</td><td>58</td></tr><tr><td>Peanut butter or nuts, 16 g</td><td>4</td><td>4</td><td>8</td><td>1</td><td>95</td></tr><tr><td>Honey, 10 g</td><td>0</td><td>8</td><td>0</td><td>0</td><td>30</td></tr><tr><td>Almond milk, 50 ml</td><td>0</td><td>0</td><td>1</td><td>0</td><td>7</td></tr><tr class="tot"><td>Base</td><td>37</td><td>52</td><td>18</td><td>10</td><td>511</td></tr><tr class="grp"><td colspan="6">Add fruit</td></tr><tr class="opt"><td>Blueberries, 80 g</td><td>+1</td><td>+12</td><td>+0</td><td>+2</td><td>+46</td></tr><tr class="opt tot"><td>With blueberries</td><td>37</td><td>63</td><td>18</td><td>12</td><td>557</td></tr><tr class="opt"><td>Banana, 1 small (~100 g)</td><td>+1</td><td>+23</td><td>+0</td><td>+3</td><td>+89</td></tr><tr class="opt tot"><td>With banana</td><td>38</td><td>75</td><td>18</td><td>13</td><td>600</td></tr><tr class="opt"><td>Raspberries, 80 g</td><td>+1</td><td>+10</td><td>+1</td><td>+5</td><td>+42</td></tr><tr class="opt tot"><td>With raspberries</td><td>38</td><td>61</td><td>18</td><td>16</td><td>553</td></tr><tr class="grp"><td colspan="6">Variation</td></tr><tr class="opt"><td>Whey isolate, 15 g (½ scoop) instead of nuts</td><td>+9</td><td>−3</td><td>−8</td><td>−1</td><td>−46</td></tr><tr class="opt tot"><td>With blueberries, whey instead of nuts</td><td>46</td><td>60</td><td>10</td><td>11</td><td>510</td></tr></tbody></table>
   </section>
 
-  <section class="card">
-    <h2>Lunch</h2>
-    <table class="mac sum"><thead><tr><th>Lunch</th><th>P</th><th>C</th><th>F</th><th>kcal</th></tr></thead><tbody><tr><td>Rice, beans and eggs</td><td>34</td><td>71</td><td>16</td><td>567</td></tr><tr><td>Rice and eggs</td><td>31</td><td>58</td><td>20</td><td>548</td></tr><tr><td>Sourdough and eggs</td><td>33</td><td>48</td><td>20</td><td>528</td></tr></tbody></table>
-      <div class="meal"><b>Rice, beans and eggs<span class="tag">Go-to</span></b><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>3 boiled eggs</td><td>19</td><td>1</td><td>14</td><td>0</td><td>216</td></tr><tr><td>Beans, 120 g (drained)</td><td>11</td><td>28</td><td>1</td><td>9</td><td>156</td></tr><tr><td>Jasmine rice, 150 g cooked</td><td>4</td><td>42</td><td>1</td><td>1</td><td>195</td></tr><tr class="tot"><td>Total</td><td>34</td><td>71</td><td>16</td><td>10</td><td>567</td></tr></tbody></table></div>
-      <div class="meal"><b>Rice and eggs</b><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Jasmine rice, 200 g cooked</td><td>5</td><td>56</td><td>1</td><td>1</td><td>260</td></tr><tr><td>4 boiled eggs</td><td>25</td><td>2</td><td>19</td><td>0</td><td>288</td></tr><tr class="tot"><td>Total</td><td>31</td><td>58</td><td>20</td><td>1</td><td>548</td></tr></tbody></table></div>
-      <div class="meal"><b>Sourdough and eggs</b><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Sourdough, 2 slices</td><td>8</td><td>46</td><td>1</td><td>3</td><td>240</td></tr><tr><td>4 boiled eggs</td><td>25</td><td>2</td><td>19</td><td>0</td><td>288</td></tr><tr class="tot"><td>Total</td><td>33</td><td>48</td><td>20</td><td>3</td><td>528</td></tr></tbody></table></div>
-      <div class="meal"><b>Also</b><span>Chicken wrap / Big salad / Office plate.</span></div>
+  <section class="card meal-card">
+    <h2>Cooked oats<span class="tag">Warm</span></h2>
+    <span>Oats cooked with water, topped with banana, nuts, honey and cinnamon, with a protein shake on the side.</span><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Oats, 50 g</td><td>7</td><td>30</td><td>4</td><td>5</td><td>188</td></tr><tr><td>Banana, 1 small (~100 g)</td><td>1</td><td>23</td><td>0</td><td>3</td><td>89</td></tr><tr><td>Nuts, 16 g</td><td>4</td><td>4</td><td>8</td><td>1</td><td>95</td></tr><tr><td>Honey, 10 g</td><td>0</td><td>8</td><td>0</td><td>0</td><td>30</td></tr><tr><td>Cinnamon, 1 tsp</td><td>0</td><td>2</td><td>0</td><td>1</td><td>6</td></tr><tr class="grp"><td colspan="6">Shake on the side</td></tr><tr><td>Whey isolate, 30 g (1 heaped scoop)</td><td>26</td><td>1</td><td>0</td><td>0</td><td>97</td></tr><tr><td>Almond milk, 250 ml</td><td>1</td><td>0</td><td>3</td><td>1</td><td>35</td></tr><tr class="tot"><td>Total</td><td>39</td><td>67</td><td>15</td><td>11</td><td>540</td></tr></tbody></table>
   </section>
 
-  <section class="card">
-    <h2>Smoothies</h2>
-      <div class="meal"><b>Blueberry banana smoothie</b><span>Blend with almond milk or water.</span><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Blueberries, 100 g</td><td>1</td><td>15</td><td>0</td><td>2</td><td>57</td></tr><tr><td>Banana, 1 medium</td><td>1</td><td>27</td><td>0</td><td>3</td><td>105</td></tr><tr><td>Whey isolate, 30 g (1 heaped scoop)</td><td>26</td><td>1</td><td>0</td><td>0</td><td>97</td></tr><tr><td>Almond milk, 150 ml</td><td>1</td><td>0</td><td>2</td><td>1</td><td>21</td></tr><tr class="tot"><td>Total</td><td>29</td><td>42</td><td>2</td><td>6</td><td>280</td></tr></tbody></table></div>
-      <div class="meal"><b>Nu Peanut Butter Blü + Whey</b><span>Large from NuFood with extra whey: peanut butter, blueberries, banana, dates and almond milk.</span><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Peanut Butter Blü, 500 ml</td><td>15</td><td>48</td><td>29</td><td>11</td><td>512</td></tr><tr><td>Whey, 1 scoop</td><td>23</td><td>3</td><td>2</td><td>0</td><td>120</td></tr><tr class="tot"><td>Total</td><td>38</td><td>51</td><td>31</td><td>11</td><td>632</td></tr></tbody></table></div>
+  <section class="card meal-card">
+    <h2>Eggs and sourdough</h2>
+    <table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>6 eggs</td><td>38</td><td>2</td><td>29</td><td>0</td><td>432</td></tr><tr><td>Sourdough, 2 slices</td><td>8</td><td>46</td><td>1</td><td>3</td><td>240</td></tr><tr><td>Butter, 8 g</td><td>0</td><td>0</td><td>7</td><td>0</td><td>57</td></tr><tr class="tot"><td>Total</td><td>46</td><td>48</td><td>36</td><td>3</td><td>729</td></tr></tbody></table>
   </section>
 
-  <section class="grid">
-    <div class="card">
-      <h2>Dinner</h2>
-      <div class="meal"><b>Chicken, sweet potato and veg</b><span>Roasted or pan-fried, with greens.</span></div>
-      <div class="meal"><b>Fish, potato and veg</b><span>Grilled or baked fish, potatoes, a big side of veg.</span></div>
-      <div class="meal"><b>Lean meat, rice and veg</b><span>Beef, lamb or chicken with rice and whatever veg is cooking.</span></div>
-      <div class="meal"><b>Whatever's cooking at home</b><span>Most nights.</span></div>
-    </div>
-    <div class="card">
-      <h2>Dessert</h2>
-      <div class="meal"><b>Dark chocolate<span class="tag">Go-to</span></b><span>A few blocks of good dark chocolate after dinner.</span></div>
-      <div class="meal"><b>Fruit<span class="tag">Go-to</span></b><span>Kiwi, berries or whatever's in season.</span></div>
-      </div>
+  <section class="card meal-card">
+    <h2>Blueberry banana smoothie</h2>
+    <span>Blend with almond milk or water.</span><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Blueberries, 100 g</td><td>1</td><td>15</td><td>0</td><td>2</td><td>57</td></tr><tr><td>Banana, 1 medium</td><td>1</td><td>27</td><td>0</td><td>3</td><td>105</td></tr><tr><td>Whey isolate, 30 g (1 heaped scoop)</td><td>26</td><td>1</td><td>0</td><td>0</td><td>97</td></tr><tr><td>Almond milk, 150 ml</td><td>1</td><td>0</td><td>2</td><td>1</td><td>21</td></tr><tr class="tot"><td>Total</td><td>29</td><td>42</td><td>2</td><td>6</td><td>280</td></tr></tbody></table>
   </section>
+
+  <section class="card meal-card">
+    <h2>Nu Peanut Butter Blü + Whey</h2>
+    <span>Large from NuFood with extra whey: peanut butter, blueberries, banana, dates and almond milk.</span><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Peanut Butter Blü, 500 ml</td><td>15</td><td>48</td><td>29</td><td>11</td><td>512</td></tr><tr><td>Whey, 1 scoop</td><td>23</td><td>3</td><td>2</td><td>0</td><td>120</td></tr><tr class="tot"><td>Total</td><td>38</td><td>51</td><td>31</td><td>11</td><td>632</td></tr></tbody></table>
+  </section>
+
 </div>
 </body>
 </html>
