@@ -67,6 +67,11 @@ li::marker{color:var(--muted);font-family:var(--f-num);font-size:.85rem}
 .mac.sum{margin:10px 0 6px}
 .mac tr.grp td{font-family:var(--f-body);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:12px;border-top:0}
 .mac.sum td:first-child{color:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:-12px}
+.tabs button{font:600 .85rem var(--f-body);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+.meal-card[hidden]{display:none}
 .meal-card h2 .tag{display:inline-block;font-family:var(--f-body);font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:4px;margin-left:8px;vertical-align:5px;background:var(--main-bg);color:var(--main)}
 .meal-card h2 .tag.light{background:var(--lt-bg);color:var(--lt)}
 .meal-card h2 .tag.medium{background:var(--md-bg);color:var(--md)}
@@ -88,76 +93,116 @@ li::marker{color:var(--muted);font-family:var(--f-num);font-size:.85rem}
 
   <p class="lead">Go-to meals. Light under 500 kcal, medium 500–650, heavy over 650. Grams of protein (P), carbs (C), fat (F) and fibre, rounded.</p>
 
-  <section class="card meal-card">
+  <nav class="tabs" role="tablist" aria-label="Filter by size">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="light" aria-pressed="false">Light</button>
+    <button type="button" data-f="medium" aria-pressed="false">Medium</button>
+    <button type="button" data-f="heavy" aria-pressed="false">Heavy</button>
+  </nav>
+
+  <section class="card meal-card" data-size="medium">
     <h2>Overnight oats<span class="tag medium">Medium</span><span class="tag plain">Go-to</span></h2>
     <span>Mix the base the night before and add fruit in the morning.</span><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Gourmet Greek low fat, 250 g</td><td>24</td><td>5</td><td>2</td><td>0</td><td>133</td></tr><tr><td>Oats, 50 g</td><td>7</td><td>30</td><td>4</td><td>5</td><td>188</td></tr><tr><td>Chia seeds, 1 tbsp (12 g)</td><td>2</td><td>5</td><td>4</td><td>4</td><td>58</td></tr><tr><td>Peanut butter or nuts, 16 g</td><td>4</td><td>4</td><td>8</td><td>1</td><td>95</td></tr><tr><td>Honey, 10 g</td><td>0</td><td>8</td><td>0</td><td>0</td><td>30</td></tr><tr><td>Almond milk, 50 ml</td><td>0</td><td>0</td><td>1</td><td>0</td><td>7</td></tr><tr class="tot"><td>Base</td><td>37</td><td>52</td><td>18</td><td>10</td><td>511</td></tr><tr class="grp"><td colspan="6">Add fruit</td></tr><tr class="opt"><td>Blueberries, 80 g</td><td>+1</td><td>+12</td><td>+0</td><td>+2</td><td>+46</td></tr><tr class="opt tot"><td>With blueberries</td><td>37</td><td>63</td><td>18</td><td>12</td><td>557</td></tr><tr class="opt"><td>Banana, 1 small (~100 g)</td><td>+1</td><td>+23</td><td>+0</td><td>+3</td><td>+89</td></tr><tr class="opt tot"><td>With banana</td><td>38</td><td>75</td><td>18</td><td>13</td><td>600</td></tr><tr class="opt"><td>Raspberries, 80 g</td><td>+1</td><td>+10</td><td>+1</td><td>+5</td><td>+42</td></tr><tr class="opt tot"><td>With raspberries</td><td>38</td><td>61</td><td>18</td><td>16</td><td>553</td></tr><tr class="grp"><td colspan="6">Variation</td></tr><tr class="opt"><td>Whey isolate, 15 g (½ scoop) instead of nuts</td><td>+9</td><td>−3</td><td>−8</td><td>−1</td><td>−46</td></tr><tr class="opt tot"><td>With blueberries, whey instead of nuts</td><td>46</td><td>60</td><td>10</td><td>11</td><td>510</td></tr></tbody></table>
   </section>
 
-  <section class="card meal-card">
+  <section class="card meal-card" data-size="medium">
     <h2>Cooked oats<span class="tag medium">Medium</span><span class="tag plain">Warm</span></h2>
     <span>Oats cooked with water, topped with banana, nuts, honey and cinnamon, with a protein shake on the side.</span><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Oats, 50 g</td><td>7</td><td>30</td><td>4</td><td>5</td><td>188</td></tr><tr><td>Banana, 1 small (~100 g)</td><td>1</td><td>23</td><td>0</td><td>3</td><td>89</td></tr><tr><td>Nuts, 16 g</td><td>4</td><td>4</td><td>8</td><td>1</td><td>95</td></tr><tr><td>Honey, 10 g</td><td>0</td><td>8</td><td>0</td><td>0</td><td>30</td></tr><tr><td>Cinnamon, 1 tsp</td><td>0</td><td>2</td><td>0</td><td>1</td><td>6</td></tr><tr class="grp"><td colspan="6">Shake on the side</td></tr><tr><td>Whey isolate, 30 g (1 heaped scoop)</td><td>26</td><td>1</td><td>0</td><td>0</td><td>97</td></tr><tr><td>Almond milk, 250 ml</td><td>1</td><td>0</td><td>3</td><td>1</td><td>35</td></tr><tr class="tot"><td>Total</td><td>39</td><td>67</td><td>15</td><td>11</td><td>540</td></tr></tbody></table>
   </section>
 
-  <section class="card meal-card">
+  <section class="card meal-card" data-size="heavy">
     <h2>6 eggs and 2 sourdough<span class="tag heavy">Heavy</span></h2>
     <table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>6 eggs</td><td>38</td><td>2</td><td>29</td><td>0</td><td>432</td></tr><tr><td>Sourdough, 2 slices</td><td>8</td><td>46</td><td>1</td><td>3</td><td>240</td></tr><tr><td>Butter, 8 g</td><td>0</td><td>0</td><td>7</td><td>0</td><td>57</td></tr><tr class="tot"><td>Total</td><td>46</td><td>48</td><td>36</td><td>3</td><td>729</td></tr></tbody></table>
   </section>
 
-  <section class="card meal-card">
+  <section class="card meal-card" data-size="medium">
     <h2>4 eggs and 2 sourdough<span class="tag medium">Medium</span></h2>
     <table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>4 eggs</td><td>25</td><td>2</td><td>19</td><td>0</td><td>288</td></tr><tr><td>Sourdough, 2 slices</td><td>8</td><td>46</td><td>1</td><td>3</td><td>240</td></tr><tr><td>Butter, 8 g</td><td>0</td><td>0</td><td>7</td><td>0</td><td>57</td></tr><tr class="tot"><td>Total</td><td>33</td><td>48</td><td>27</td><td>3</td><td>585</td></tr></tbody></table>
   </section>
 
-  <section class="card meal-card">
+  <section class="card meal-card" data-size="medium">
     <h2>4 eggs, 1 sourdough and cottage cheese<span class="tag medium">Medium</span></h2>
     <table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>4 eggs</td><td>25</td><td>2</td><td>19</td><td>0</td><td>288</td></tr><tr><td>Sourdough, 1 slice</td><td>4</td><td>23</td><td>1</td><td>2</td><td>120</td></tr><tr><td>Low-fat cottage cheese, 100 g</td><td>11</td><td>4</td><td>2</td><td>0</td><td>81</td></tr><tr><td>Butter, 8 g</td><td>0</td><td>0</td><td>7</td><td>0</td><td>57</td></tr><tr class="tot"><td>Total</td><td>40</td><td>28</td><td>29</td><td>2</td><td>546</td></tr></tbody></table>
   </section>
 
-  <section class="card meal-card">
+  <section class="card meal-card" data-size="medium">
     <h2>4 eggs, avo and 1 sourdough<span class="tag medium">Medium</span></h2>
     <table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>4 eggs</td><td>25</td><td>2</td><td>19</td><td>0</td><td>288</td></tr><tr><td>Sourdough, 1 slice</td><td>4</td><td>23</td><td>1</td><td>2</td><td>120</td></tr><tr><td>Avo, half (~70 g)</td><td>2</td><td>6</td><td>11</td><td>5</td><td>115</td></tr><tr><td>Butter, 8 g</td><td>0</td><td>0</td><td>7</td><td>0</td><td>57</td></tr><tr class="tot"><td>Total</td><td>31</td><td>31</td><td>37</td><td>6</td><td>580</td></tr></tbody></table>
   </section>
 
-  <section class="card meal-card">
-    <h2>Bomba bowl<span class="tag plain">Cooked</span></h2>
+  <section class="card meal-card" data-size="light">
+    <h2>Sourdough, peanut butter, honey + shake<span class="tag light">Light</span></h2>
+    <table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Sourdough, 1 slice</td><td>4</td><td>23</td><td>1</td><td>2</td><td>120</td></tr><tr><td>Peanut butter, 16 g</td><td>4</td><td>4</td><td>8</td><td>1</td><td>95</td></tr><tr><td>Honey, 10 g</td><td>0</td><td>8</td><td>0</td><td>0</td><td>30</td></tr><tr><td>Whey isolate, 30 g (1 heaped scoop)</td><td>26</td><td>1</td><td>0</td><td>0</td><td>97</td></tr><tr><td>Almond milk, 250 ml</td><td>1</td><td>0</td><td>3</td><td>1</td><td>35</td></tr><tr class="tot"><td>Total</td><td>35</td><td>35</td><td>11</td><td>4</td><td>377</td></tr></tbody></table>
+  </section>
+
+  <section class="card meal-card" data-size="light">
+    <h2>3 eggs and 1 sourdough<span class="tag light">Light</span></h2>
+    <table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>3 eggs</td><td>19</td><td>1</td><td>14</td><td>0</td><td>216</td></tr><tr><td>Sourdough, 1 slice</td><td>4</td><td>23</td><td>1</td><td>2</td><td>120</td></tr><tr class="tot"><td>Total</td><td>23</td><td>24</td><td>15</td><td>2</td><td>336</td></tr></tbody></table>
+  </section>
+
+  <section class="card meal-card" data-size="light">
+    <h2>Apple, nuts + shake<span class="tag light">Light</span></h2>
+    <table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Apple, 1 medium</td><td>1</td><td>25</td><td>0</td><td>4</td><td>95</td></tr><tr><td>Nuts, 16 g</td><td>4</td><td>4</td><td>8</td><td>1</td><td>95</td></tr><tr><td>Whey isolate, 30 g (1 heaped scoop)</td><td>26</td><td>1</td><td>0</td><td>0</td><td>97</td></tr><tr><td>Almond milk, 250 ml</td><td>1</td><td>0</td><td>3</td><td>1</td><td>35</td></tr><tr class="tot"><td>Total</td><td>32</td><td>29</td><td>11</td><td>6</td><td>322</td></tr></tbody></table>
+  </section>
+
+  <section class="card meal-card" data-size="light">
+    <h2>Yoghurt, berries, nuts and honey<span class="tag light">Light</span></h2>
+    <table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Gourmet Greek low fat, 250 g</td><td>24</td><td>5</td><td>2</td><td>0</td><td>133</td></tr><tr><td>Blueberries, 80 g</td><td>1</td><td>12</td><td>0</td><td>2</td><td>46</td></tr><tr><td>Nuts, 16 g</td><td>4</td><td>4</td><td>8</td><td>1</td><td>95</td></tr><tr><td>Honey, 10 g</td><td>0</td><td>8</td><td>0</td><td>0</td><td>30</td></tr><tr class="tot"><td>Total</td><td>28</td><td>28</td><td>10</td><td>3</td><td>304</td></tr></tbody></table>
+  </section>
+
+  <section class="card meal-card" data-size="heavy">
+    <h2>Bomba bowl<span class="tag heavy">Heavy</span><span class="tag plain">Cooked</span></h2>
     <span>Extra-lean beef mince, spinach, cottage cheese, avo and sweet potato.</span>
   </section>
 
-  <section class="card meal-card">
-    <h2>Sweet potato, chicken and cottage cheese<span class="tag plain">Cooked</span></h2>
+  <section class="card meal-card" data-size="heavy">
+    <h2>Sweet potato, chicken and cottage cheese<span class="tag heavy">Heavy</span><span class="tag plain">Cooked</span></h2>
     <span>With sriracha.</span>
   </section>
 
-  <section class="card meal-card">
-    <h2>Salmon, rice and greens<span class="tag plain">Cooked</span></h2>
+  <section class="card meal-card" data-size="heavy">
+    <h2>Salmon, rice and greens<span class="tag heavy">Heavy</span><span class="tag plain">Cooked</span></h2>
     <span>Two portions of salmon, rice and green veg.</span>
   </section>
 
-  <section class="card meal-card">
-    <h2>Fillet steak, potato and greens<span class="tag plain">Cooked</span></h2>
+  <section class="card meal-card" data-size="heavy">
+    <h2>Fillet steak, potato and greens<span class="tag heavy">Heavy</span><span class="tag plain">Cooked</span></h2>
     
   </section>
 
-  <section class="card meal-card">
+  <section class="card meal-card" data-size="medium">
     <h2>Chicken wrap<span class="tag medium">Medium</span><span class="tag plain">Bought</span></h2>
     <span>Grilled chicken, salad and veg. Light on the sauce.</span>
   </section>
 
-  <section class="card meal-card">
-    <h2>Chicken salad<span class="tag plain">Bought</span></h2>
+  <section class="card meal-card" data-size="medium">
+    <h2>Chicken salad<span class="tag medium">Medium</span><span class="tag plain">Bought</span></h2>
     <span>Grilled chicken with greens and veg.</span>
   </section>
 
-  <section class="card meal-card">
+  <section class="card meal-card" data-size="light">
     <h2>Blueberry banana smoothie<span class="tag light">Light</span></h2>
     <span>Blend with almond milk or water.</span><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Blueberries, 100 g</td><td>1</td><td>15</td><td>0</td><td>2</td><td>57</td></tr><tr><td>Banana, 1 medium</td><td>1</td><td>27</td><td>0</td><td>3</td><td>105</td></tr><tr><td>Whey isolate, 30 g (1 heaped scoop)</td><td>26</td><td>1</td><td>0</td><td>0</td><td>97</td></tr><tr><td>Almond milk, 150 ml</td><td>1</td><td>0</td><td>2</td><td>1</td><td>21</td></tr><tr class="tot"><td>Total</td><td>29</td><td>42</td><td>2</td><td>6</td><td>280</td></tr></tbody></table>
   </section>
 
-  <section class="card meal-card">
+  <section class="card meal-card" data-size="medium">
     <h2>Nu Peanut Butter Blü + Whey<span class="tag medium">Medium</span></h2>
     <span>Large from NuFood with extra whey: peanut butter, blueberries, banana, dates and almond milk.</span><table class="mac"><thead><tr><th></th><th>P</th><th>C</th><th>F</th><th>Fib</th><th>kcal</th></tr></thead><tbody><tr><td>Peanut Butter Blü, 500 ml</td><td>15</td><td>48</td><td>29</td><td>11</td><td>512</td></tr><tr><td>Whey, 1 scoop</td><td>23</td><td>3</td><td>2</td><td>0</td><td>120</td></tr><tr class="tot"><td>Total</td><td>38</td><td>51</td><td>31</td><td>11</td><td>632</td></tr></tbody></table>
   </section>
 
 </div>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.tabs button'), cards=document.querySelectorAll('.meal-card');
+  function show(f){
+    btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.f===f?'true':'false');});
+    cards.forEach(function(c){c.hidden = !(f==='all' || c.dataset.size===f);});
+    try{localStorage.setItem('meals-filter',f);}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.f);});});
+  var saved='all'; try{saved=localStorage.getItem('meals-filter')||'all';}catch(e){}
+  show(saved);
+})();
+</script>
 </body>
 </html>
