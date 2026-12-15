@@ -228,14 +228,42 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     "6":{t:"HIIT, long run or tennis",text:function(){return "<p>Pick one, or rest: intervals, an easy 45–60 minute run, or tennis.</p>";}},
     "7":{t:"Rest",text:function(){return "<p>Full rest day. A walk, mobility and a few minutes of handstands are fine.</p>";}}
   };
+  // Conditioning pool. tags: U upper bias (legs stay fresh), L legs + engine (upper stays fresh), C core + cardio, K carries + holds.
+  // flags: s = running sprints (not the day after Nordics), h = hinging (not after RDL or squat days).
+  var COND=[
+    ["Ring Ladder","U","","EMOM 12 min",["Odd minutes: 2–3 muscle-ups (or 3 pull-ups + 3 dips)","Even minutes: 8 ring push-ups + 10 s hollow hold"],"Clean reps only. If a muscle-up fails, switch to the pull-up + dip version for that minute."],
+    ["Top of the Rings","U","","3 × 3 min AMRAP, 1 min rest",["1 muscle-up","3 strict pull-ups","5 ring dips","8/6 cal bike"],"Pace the first round so the third looks the same."],
+    ["Press and Pull Climb","U","","12 min AMRAP, add 2 reps each round",["2-4-6-8… DB push press","Same reps: renegade rows","4 cal row between rounds"],"Moderate dumbbells. You should never have to break a set."],
+    ["Every Two","U","","Every 2 min × 6",["8/6 cal assault bike","5 strict pull-ups","10 push-ups"],"Aim to finish in about 75 s, then rest."],
+    ["Muscle-Up Practice","U","","8 min EMOM, then 4 min rower",["EMOM: 2–3 clean muscle-ups","Then rower: 30 s hard, 30 s easy × 4"],"Stop the set if form slips. Skill first, conditioning second."],
+    ["Upper Grinder","U","","12 min continuous",["5 strict chin-ups","20 s L-hang from the bar","8 hand-release push-ups","10 ring rows","100 m row"],"One steady effort. Don't stop, don't race."],
+    ["Jump and Ride","L","","Every 2 min × 6",["3 box jumps","8 goblet step-ups (alternate legs)","10 s assault bike sprint"],"Step down from the box. Stop when landings get loud."],
+    ["Hill Repeats","L","s","6–8 reps",["20–30 s hill or treadmill sprint","Walk back down, or 90 s easy"],"Fast, relaxed, upright. Stop if a hamstring feels tight."],
+    ["Swing Ladder","L","h","EMOM 12 min",["Odd minutes: 12 KB swings","Even minutes: 8 goblet squats + 3 box jumps"],"Snap the hips on swings. Step down from the box."],
+    ["Bike and Lunge","L","","2 × 5 min AMRAP, 2 min rest",["Block 1: 10/8 cal bike + 10 goblet reverse lunges","Block 2: 10/8 cal row + 8 DB thrusters"],"Moderate to heavy dumbbells. Steady pace."],
+    ["Engine Builder","L","","10 rounds",["1 min assault bike, hard","1 min easy spin or walk"],"Hard means you can't talk, not all-out."],
+    ["Thruster Buy-In","L","","12 min",["400 m row buy-in","Then AMRAP: 8 DB thrusters, 10 alternating step-ups, 5 burpees"],"Don't come out of the row too hot."],
+    ["Sprint Pyramid","L","s","About 12 min",["Sprint 20 s, 30 s, 40 s, 30 s, 20 s","Walk 60–90 s between each"],"Treadmill, track or grass. Stop if a hamstring feels tight."],
+    ["Row and Roll","C","","4 rounds",["250 m row","10 toes-to-bar or hanging knee raises, 3 s lowering","Rest 1 min"],"Slow on the core reps, quick on the rower."],
+    ["Bike Abs","C","","7 min AMRAP, 2 min rest, 5 min AMRAP",["Part 1: 10/8 cal bike + 12 V-ups","Part 2: 8/6 cal row + 10 hanging knee raises"],"Full range on every rep."],
+    ["Descending Raises","C","","For quality, about 12 min",["10-9-8…1 hanging leg raises","100 m row between sets"],"Control the swing. Quality beats speed."],
+    ["Rope and Hollow","C","","EMOM 12 min",["Odd minutes: 40 jump-rope skips (or 20 double-unders) + 20 s hollow hold","Even minutes: 12 Russian twists + 20 s side plank (switch sides)"],"Breathe through the holds."],
+    ["Ski and Saw","C","","4 rounds",["200 m ski erg or row","10 ab-wheel or ring body-saw rollouts","Rest 1 min"],"Ribs down on every rollout."],
+    ["Farmer Grinder","K","","12 min continuous",["30 m heavy farmers carry","20 s dead hang","10 push-ups","30 m suitcase carry, each side"],"Shoulders down and back on every carry."],
+    ["Rack and Hold","K","","For quality, 3 rounds",["40 m double KB front-rack carry","40 s hollow hold","40 m double KB overhead carry","40 s superman hold"],"Slow, braced and tall. This isn't a race."],
+    ["Get-Up Grinder","K","","12 min continuous",["1 Turkish get-up each side","20 m single-arm overhead carry each side","10 cal bike"],"Pick a kettlebell you can control at the top."],
+    ["Carry Medley","K","","3 rounds, 1 min rest",["40 m farmers carry","40 m front-rack carry","40 m overhead carry","200 m row"],"Heavy enough that the last 10 m are hard."]
+  ];
   var STRUCT="<b>Every session:</b> warm-up (7–10 min cardio + dynamic stretching) → key lift(s) → accessory → isolation and core → conditioning (10–15 min).";
   var SPLITS={
     d6:{name:"6-day",sub:"6 days · one key lift a day",D:D6,
+      cond:{"1":["LCK",""],"2":["LCK",""],"3":["UCK","sh"],"4":["LCK",""],"5":["LC",""],"6":["UCK","sh"]},
       lede:"One key lift a day, each with its own accessory, core or calves, and a short conditioning finisher. Short, focused sessions before work.",
       week:[["Mon","Bench · dips · leg raises · box jumps + bike"],["Tue","Row · face pulls · crunches · sprints"],["Wed","Back squat · BSS or reverse Nordics · calves · muscle-up EMOM + rower"],["Thu","OHP · side delts · leg raises · KB swings + box jumps"],["Fri","Pull-ups · biceps · crunches · bike + med-ball slams"],["Sat","RDL · Nordics · calves · carries, or tennis or a run"],["Sun","Rest"]],
       note:"<b>Tennis or a run</b> can replace Saturday's conditioning. <b>Every morning:</b> some mobility and handstands.",
       princ:[STRUCT,"<b>Strength first:</b> the key lift gets your best energy. Rep-then-load, long rests.","<b>Back squat:</b> build up from 70–80 kg. Every rep clean and to depth before adding weight.","<b>Hamstrings:</b> Nordics Saturday, sprints Tuesday. Never sprint the day after Nordics.","<b>Skills in conditioning:</b> muscle-ups on Wednesday, when your upper body is fresh.","<b>Swaps:</b> incline for dips, chin-ups for face pulls.","<b>Rest:</b> Sunday is always rest."]},
     d4:{name:"4-day",sub:"4 days · two key lifts a day",D:D4,
+      cond:{"1":["UCK","sh"],"2":["LC","s"],"4":["UCK","sh"],"5":["LCK",""]},
       lede:"Two lower and two upper days, two key lifts each, then isolation and a short conditioning finisher. Room in the week for tennis and a run.",
       week:[["Mon","Lower 1 · back squat, BSS, Nordics · muscle-up EMOM + rower"],["Tue","Upper 1 · weighted pull-ups, OHP · box jumps + bike"],["Wed","Rest, tennis or an easy run"],["Thu","Lower 2 · RDL, front squat · carries + rower"],["Fri","Upper 2 · bench, row · med-ball slams + bike or sprints"],["Sat","HIIT, long run or tennis"],["Sun","Rest"]],
       note:"<b>Tennis</b> fits on Wednesday or Saturday. <b>Every morning:</b> some mobility and handstands.",
@@ -269,6 +297,29 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     h="";DOW.forEach(function(d){h+='<button class="pill" data-d="'+d+'" aria-pressed="'+(d===day)+'" title="'+esc(D[d].t)+'">'+DN[d]+'</button>';});
     document.getElementById("days").innerHTML=h;
   }
+  function exRow(r,k){
+    var rx=r[3];
+    if(k==="dl"&&/^\d+ ×/.test(rx)) rx=rx.replace(/^(\d+)/,function(n){return Math.max(1,Math.ceil(n/2));});
+    return '<div class="ex"><div class="nm"><span class="tag t-'+r[0]+'">'+({main:"main",pow:"primer",acc:"acc",skill:"skill",run:"engine"})[r[0]]+'</span>'+esc(r[1])+'</div><div class="rx">'+esc(rx)+'</div>'+(r[4]?'<div class="sub">'+esc(r[4])+'</div>':'')+'</div>';
+  }
+  var lastC=null;
+  function pool(){
+    var cr=SPLITS[sp].cond[day];
+    return COND.filter(function(c){
+      if(cr[0].indexOf(c[1])<0) return false;
+      for(var i=0;i<c[2].length;i++) if(cr[1].indexOf(c[2][i])>=0) return false;
+      return true;
+    });
+  }
+  function shuffle(){
+    var p=pool(); if(p.length>1) p=p.filter(function(c){return c!==lastC;});
+    var c=p[Math.floor(Math.random()*p.length)]; lastC=c;
+    var lbl={U:"Upper bias",L:"Legs + engine",C:"Core + cardio",K:"Carries + holds"}[c[1]];
+    var h='<div class="ex"><div class="nm"><span class="tag t-run">engine</span>'+esc(c[0])+'</div><div class="rx"></div><div class="sub">'+esc(c[3])+' · '+esc(lbl)+(wk===4?' · Deload: do half the rounds or time.':'')+'</div></div>';
+    h+='<ul class="plain" style="margin:6px 0 4px">'+c[4].map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul><p class="note">'+esc(c[5])+'</p>';
+    document.getElementById("cond").innerHTML=h;
+    document.getElementById("planned").hidden=false;
+  }
   function renderSession(){
     var s=D[day], k=kind(wk);
     var h='<div class="eyebrow">Week '+wk+' · '+DN[day]+(day===todayIdx?' · Today':'')+'</div><h2>'+esc(s.t)+'</h2><div class="meta">';
@@ -277,13 +328,16 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     var rows=s.fn?s.fn(wk):s.rows;
     if(rows){
       h+='<div class="effort">'+esc(EFFORT[wk])+'</div>';
+      var cr=SPLITS[sp].cond&&SPLITS[sp].cond[day], inC=false;
       rows.forEach(function(r){
-        var rx=r[3];
-        if(k==="dl"&&/^\d+ ×/.test(rx)) rx=rx.replace(/^(\d+)/,function(n){return Math.max(1,Math.ceil(n/2));});
-        h+='<div class="ex"><div class="nm"><span class="tag t-'+r[0]+'">'+({main:"main",pow:"primer",acc:"acc",skill:"skill",run:"engine"})[r[0]]+'</span>'+esc(r[1])+'</div><div class="rx">'+esc(rx)+'</div>'+(r[4]?'<div class="sub">'+esc(r[4])+'</div>':'')+'</div>';
+        if(cr&&r[0]==="run"&&!inC){inC=true;h+='<div id="cond">';}
+        h+=exRow(r,k);
       });
+      if(inC) h+='</div><div class="row" style="margin-top:10px"><button class="pill" id="shuffle">Shuffle conditioning</button><button class="pill" id="planned" hidden>Back to plan</button></div>';
     } else h+=s.text(wk);
     document.getElementById("session").innerHTML=h;
+    var sb=document.getElementById("shuffle");
+    if(sb){sb.onclick=shuffle;document.getElementById("planned").onclick=renderSession;}
   }
   function renderProg(){
     var h='<tr><th>Week</th><th>Focus</th></tr>';
