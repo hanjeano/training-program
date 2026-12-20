@@ -137,7 +137,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
       </div>
       <div class="card">
         <h3>Dailies menu</h3>
-        <p class="note" style="margin-top:6px">Pick your two in the season card at the top: one for the 10-min warm-up, one for the 5-min finisher. Cheap to recover from, so they never cost the main lifts.</p>
+        <p class="note" style="margin-top:6px">Pick yours in the season card at the top: one for the 10-min warm-up, one for the 5-min finisher, and a stretch for the 3-min close. Cheap to recover from, so they never cost the main lifts.</p>
         <div class="tbl"><table id="menu"></table></div>
       </div>
     </div>
@@ -146,8 +146,9 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
 <script>
 (function(){
   // ===== Season: edit each season =====
-  // warm: the 10-min daily, done as the warm-up with dynamic stretching. fin: the 5-min daily, done as the finisher.
-  var SEASON={n:1,focus:"strength",warm:["Leg raises","10 min"],fin:["Handstands","5 min"]};
+  // warm: the 10-min daily, done as the warm-up with dynamic stretching. fin: the 5-min daily, done as the finisher. stretch: the 3-min daily, a stretch after the finisher.
+  var SEASON={n:1,focus:"strength",warm:["Leg raises","10 min"],fin:["Handstands","5 min"],stretch:["Pancake stretch","3 min"]};
+  var STRETCH=[["Stretches",["Pancake stretch","Couch stretch","Reverse bridge","90/90 hips","Pigeon stretch","Frog stretch","Deep squat hold","Hamstring stretch","Thoracic bridge","German hang","Shoulder dislocates","Calf and ankle stretch"]]];
   var MENU=[
     ["Arms",["Curls","Hammer curls","Triceps push-downs","Band push-downs"]],
     ["Shoulders",["Side raises","Face pulls","Band pull-aparts","Rear-delt flyes"]],
@@ -229,8 +230,8 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     ["Get-Up Grinder","K","","12 min continuous",["1 Turkish get-up each side","20 m single-arm overhead carry each side","10 cal bike"],"Pick a kettlebell you can control at the top."],
     ["Carry Medley","K","","3 rounds, 1 min rest",["40 m farmers carry","40 m front-rack carry","40 m overhead carry","200 m row"],"Heavy enough that the last 10 m are hard."]
   ];
-  var STRUCT="<b>Every session:</b> warm-up (the 10-min daily + dynamic stretching) → key lift(s) → support lift → finisher (the 5-min daily). Cardio after it is optional.";
-  var COMMON=["<b>Main lifts first:</b> nine fundamentals carry the program: bench, dips, row, back squat, BSS, OHP, pull-ups, RDL and Nordics. The 3-day uses its FB3 versions.","<b>Seasons:</b> 12 weeks. Each season sets a focus (strength or size) and two dailies: a 10-min one in the warm-up and a 5-min one as the finisher.","<b>Back squat:</b> build up from 70–80 kg. Clean reps to depth before adding weight.","<b>Hamstrings:</b> never sprint on a Nordics day or the day after.","<b>Cardio:</b> optional after the finisher, 10–15 min, any style. No sprints on or after Nordics days, no swings on RDL days."];
+  var STRUCT="<b>Every session:</b> warm-up (the 10-min daily + dynamic stretching) → key lift(s) → support lift → finisher (the 5-min daily) → optional cardio → stretch (the 3-min daily).";
+  var COMMON=["<b>Main lifts first:</b> nine fundamentals carry the program: bench, dips, row, back squat, BSS, OHP, pull-ups, RDL and Nordics. The 3-day uses its FB3 versions.","<b>Seasons:</b> 12 weeks. Each season sets a focus (strength or size) and three dailies: a 10-min one in the warm-up, a 5-min one as the finisher and a 3-min stretch to close.","<b>Back squat:</b> build up from 70–80 kg. Clean reps to depth before adding weight.","<b>Hamstrings:</b> never sprint on a Nordics day or the day after.","<b>Cardio:</b> optional at the end, 10–15 min, any style. No sprints on or after Nordics days, no swings on RDL days."];
   var SPLITS={
     d6:{name:"6-day",sub:"one key lift a day",D:D6,
       lede:"One key lift a day, plus its support lift where it has one. Short sessions, bookended by your two dailies.",
@@ -255,12 +256,15 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   var day=store("fb-day"); if(DOW.indexOf(day)<0) day="1";
   var D=SPLITS[sp].D, lastC=null;
   var ALL=[]; MENU.forEach(function(m){ALL=ALL.concat(m[1]);});
-  var act={warm:store("daily-warm"),fin:store("daily-fin")};
+  var ALLS=STRETCH[0][1];
+  var act={warm:store("daily-warm"),fin:store("daily-fin"),stretch:store("daily-stretch")};
+  if(ALLS.indexOf(act.stretch)<0) act.stretch=SEASON.stretch[0];
   if(ALL.indexOf(act.warm)<0) act.warm=SEASON.warm[0];
   if(ALL.indexOf(act.fin)<0) act.fin=SEASON.fin[0];
-  function pick(id,label,val){
+  function pick(id,label,val,menu){
+    menu=menu||MENU;
     var h='<label class="pickd"><span class="tag t-daily">'+label+'</span><select id="'+id+'">';
-    MENU.forEach(function(m){h+='<optgroup label="'+esc(m[0])+'">'+m[1].map(function(x){return '<option'+(x===val?' selected':'')+'>'+esc(x)+'</option>';}).join("")+'</optgroup>';});
+    menu.forEach(function(m){h+='<optgroup label="'+esc(m[0])+'">'+m[1].map(function(x){return '<option'+(x===val?' selected':'')+'>'+esc(x)+'</option>';}).join("")+'</optgroup>';});
     return h+'</select></label>';
   }
   function halve(rx){return rx.replace(/^(\d+)(–(\d+))? ×/,function(m,a,b,c){return Math.max(1,Math.ceil(a/2))+(c?"–"+Math.max(1,Math.ceil(c/2)):"")+" ×";});}
@@ -288,9 +292,10 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   function renderSeason(){
     document.getElementById("seasonEyebrow").textContent="Season "+SEASON.n+" · Week "+wk+" of "+WEEKS;
     document.getElementById("seasonTitle").textContent=FOCUS[SEASON.focus]+" season";
-    document.getElementById("dailies").innerHTML=pick("selWarm","10-min daily",act.warm)+pick("selFin","5-min daily",act.fin);
+    document.getElementById("dailies").innerHTML=pick("selWarm","10-min daily",act.warm)+pick("selFin","5-min daily",act.fin)+pick("selStr","3-min daily",act.stretch,STRETCH);
     document.getElementById("selWarm").onchange=function(){act.warm=this.value;store("daily-warm",act.warm);renderSession();};
     document.getElementById("selFin").onchange=function(){act.fin=this.value;store("daily-fin",act.fin);renderSession();};
+    document.getElementById("selStr").onchange=function(){act.stretch=this.value;store("daily-stretch",act.stretch);renderSession();};
   }
   function renderSplit(){
     var S=SPLITS[sp]; D=S.D;
@@ -330,9 +335,10 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
       h+='<div class="effort">'+esc(effort(wk))+'</div>';
       s.rows.forEach(function(r){h+=exRow(r[0],r[1],rxFor(r),r[4]);});
       h+=exRow("daily","5-min daily","5 min");
-      h+='<div id="fin"></div><div class="row" style="margin-top:10px"><button class="pill" id="finBtn">Add cardio</button><button class="pill" id="finHide" hidden>Remove</button></div>';
+      h+='<div id="fin"></div><div class="row" style="margin:10px 0"><button class="pill" id="finBtn">Add cardio</button><button class="pill" id="finHide" hidden>Remove</button></div>';
+      h+=exRow("daily","3-min daily","3 min");
     } else {
-      h+='<p>'+esc(s.text)+'</p>'+exRow("daily","10-min daily","10 min")+exRow("daily","5-min daily","5 min");
+      h+='<p>'+esc(s.text)+'</p>'+exRow("daily","10-min daily","10 min")+exRow("daily","5-min daily","5 min")+exRow("daily","3-min daily","3 min");
     }
     document.getElementById("session").innerHTML=h;
     var b=document.getElementById("finBtn");
@@ -345,7 +351,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     document.getElementById("prognote").textContent=SEASON.focus==="strength"
       ?"Strength focus: work up to a top set of 3–5, then back-off sets of 6–8 at about 85% of it. When the top set hits 5, add 2.5 kg (upper) or 5 kg (lower) next time."
       :"Size focus: straight sets of 8–12 with shorter rests. When every set hits 12, add load next time.";
-    document.getElementById("menu").innerHTML='<tr><th>Area</th><th>Options</th></tr>'+MENU.map(function(m){return '<tr><td>'+esc(m[0])+'</td><td>'+esc(m[1].join(", "))+'</td></tr>';}).join("");
+    document.getElementById("menu").innerHTML='<tr><th>Area</th><th>Options</th></tr>'+MENU.concat([["Stretches (3-min)",STRETCH[0][1]]]).map(function(m){return '<tr><td>'+esc(m[0])+'</td><td>'+esc(m[1].join(", "))+'</td></tr>';}).join("");
   }
   document.getElementById("splits").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;sp=b.dataset.s;store("proto-split",sp);renderSplit();renderPickers();renderSession();});
   document.getElementById("weeks").addEventListener("click",function(e){var b=e.target.closest("[data-w]");if(!b)return;wk=+b.dataset.w;store("season-week",String(wk));renderSeason();renderPickers();renderSession();});
