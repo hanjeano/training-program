@@ -251,7 +251,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   };
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-  var sp=store("proto-split"); if(sp==="fb3") sp="d3"; if(!SPLITS[sp]) sp="d3";
+  var sp=store("proto-split"); if(sp==="fb3") sp="d3"; if(!SPLITS[sp]) sp="d4";
   var wk=parseInt(store("season-week")||store("alg-week"),10); if(!(wk>=1&&wk<=WEEKS)) wk=1;
   var day=store("fb-day"); if(DOW.indexOf(day)<0) day="1";
   var D=SPLITS[sp].D, lastC=null;
