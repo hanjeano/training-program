@@ -184,14 +184,16 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     "6":{t:"RDL · Nordics",rows:[WU,KBS,["main","RDL",1,null,"Straps are fine on heavy sets."],["sup","Nordic curls",null,"3 × 3–6"]]},
     "7":{t:"Rest",text:"Full rest day. Dailies only if you feel like it."}
   };
+  // LOTR: each day's warm-up is its own 10-min core block + dynamic stretching (replaces the 10-min daily)
+  function CORE(x,note){return ["acc",x+" + dynamic stretching",null,"10 min",note];}
   var D4={
-    "1":{t:"Lower 1 · Squat, BSS, Nordics",rows:[WU,JUMP,["main","Back squat","8",null,"Build up safely from 70–80 kg. Clean reps to depth before adding weight."],["sup","Bulgarian split squats",null,"2 × 8–10/leg"],["sup","Nordic curls",null,"3 × 3–6"],["sup","Seated calf raises",null,"3 × 15–20"]]},
-    "2":{t:"Upper 1 · Bench, dips, pull-ups",rows:[WU,["main","Bench press","5"],["sup","Dips",null,"3 × 6–10"],["main","Weighted pull-ups","5"]]},
-    "3":{t:"Rest, tennis or an easy run",text:"Rest, play tennis, or go for an easy run. Dailies as usual."},
-    "4":{t:"Lower 2 · RDL, lunges, reverse Nordics",rows:[WU,KBS,["main","RDL","8",null,"Straps are fine on heavy sets."],["sup","Walking lunges",null,"2 × 10–12/leg"],["sup","Reverse Nordics",null,"3 × 6–10"],["sup","Standing calf raises",null,"3 × 12–15"]]},
-    "5":{t:"Upper 2 · Row, OHP, arms and delts",rows:[WU,["main","BB row","5"],["main","BB overhead press","4"],["sup","Curls",null,"2–3 × 10–12"],["sup","Triceps",null,"2–3 × 10–12"],["sup","Side raises",null,"2–3 × 12–15"]]},
-    "6":{t:"HIIT, long run or tennis",text:"Pick one, or rest: sprints or intervals, an easy 45–60 minute run, or tennis. Sprints are fine: Nordics were on Monday."},
-    "7":{t:"Rest",text:"Full rest day. Dailies only if you feel like it."}
+    "1":{t:"Lower 1 · Squat, BSS, Nordics",rows:[CORE("Hanging leg raises"),JUMP,["main","Back squat","8",null,"Build up safely from 70–80 kg. Clean reps to depth before adding weight."],["sup","Bulgarian split squats",null,"2 × 8–10/leg"],["sup","Nordic curls",null,"3 × 3–6"],["sup","Seated calf raises",null,"3 × 15–20"]]},
+    "2":{t:"Iron · Bench, row, OHP",rows:[CORE("Ab wheel / crunches"),["main","Bench press","5"],["main","BB row","5",null,"Strict, no heaving: your lower back did squats yesterday."],["main","BB overhead press","4"],["sup","Curls",null,"2–3 × 10–12"],["sup","Triceps",null,"2–3 × 10–12"]]},
+    "3":{t:"HIIT",text:"Dynamic warm-up, then a Norwegian 4×4 (bike), sprints or swim intervals, and ab Tabata (8 × 20 s on, 10 s off). Sprints are fine: Monday's Nordics were two days ago. Tennis can replace it."},
+    "4":{t:"Lower 2 · RDL, pistols / Cossacks",rows:[CORE("Obliques + light hyperextensions","Hyperextensions at bodyweight, 2 × 10–15: activation, not work."),KBS,["main","RDL","8",null,"Use straps to save your grip for Friday's rings."],["sup","Pistols or Cossack squats",null,"2 × 5–8/leg"],["sup","Reverse Nordics or sissy squats",null,"3 × 6–10"],["sup","Standing calf raises",null,"3 × 12–15"]]},
+    "5":{t:"Rings · Muscle-ups, pull-ups, dips",rows:[CORE("Ring-supported leg raises"),["skill","Muscle-ups (fresh, clean reps)",null,"3–5 × 1–3"],["main","Weighted pull-ups","5"],["sup","Weighted ring dips",null,"3 × 6–10"],["sup","Ring face pulls",null,"3 × 12–15"],["sup","Side raises",null,"3 × 12–15"]]},
+    "6":{t:"HIIT",text:"Dynamic warm-up, then a Norwegian 4×4 (bike) or swim intervals, and ab Tabata. Or play tennis instead."},
+    "7":{t:"Zone 2 run or rest",text:"An easy 10–15 km run, at a pace you could chat at. Or rest: take it off whenever you need it."}
   };
   var D3={
     "1":{t:"Day 1 · Front squat, dips, pull-ups",rows:[WU,JUMP,["main","Front squat",3],["main","Dips",3],["main","Pull-ups",3],["sup","Nordic curls",null,"3 × 3–6"]]},
@@ -238,11 +240,11 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
       week:[["Mon","Bench + dips"],["Tue","BB row"],["Wed","Box jumps · back squat + BSS"],["Thu","OHP"],["Fri","Weighted pull-ups"],["Sat","KB swings · RDL + Nordics"],["Sun","Rest"]],
       note:"<b>Tennis or a run</b> fits around any session.",
       princ:[STRUCT].concat(COMMON)},
-    d4:{name:"4-day",sub:"upper / lower",D:D4,
-      lede:"Two lower and two upper days: a big key lift each lower day, two on each upper day, plus support work. Room in the week for tennis and a run.",
-      week:[["Mon","Lower 1 · box jumps · squat 8 sets, BSS 2, Nordics 3, seated calves"],["Tue","Upper 1 · bench 5 sets, dips 3, pull-ups 5"],["Wed","Rest, tennis or an easy run"],["Thu","Lower 2 · KB swings · RDL 8 sets, walking lunges 2, reverse Nordics 3, standing calves"],["Fri","Upper 2 · row 5 sets, OHP 4, arms and delts"],["Sat","HIIT (sprints fine), long run or tennis"],["Sun","Rest"]],
-      note:"<b>Tennis</b> fits on Wednesday or Saturday. <b>Tuesday:</b> no sprints in any cardio, since Monday has the Nordics.",
-      princ:[STRUCT].concat(COMMON)},
+    d4:{name:"4-day",sub:"LOTR · lower, iron, lower, rings",D:D4,lotr:true,
+      lede:"LOTR: two leg days, an iron day (barbell bench, row and OHP) and a rings day (muscle-ups, pull-ups, dips). Each session opens with 10 minutes of targeted core work.",
+      week:[["Mon","Lower 1 · hanging leg raises · box jumps · squat 8 sets, BSS 2, Nordics 3, seated calves"],["Tue","Iron · ab wheel / crunches · bench 5 sets, BB row 5, OHP 4, curls, triceps"],["Wed","HIIT · N4×4, sprints or swim · ab Tabata"],["Thu","Lower 2 · obliques + light hyperextensions · KB swings · RDL 8 sets, pistols / Cossacks 2, reverse Nordics 3, standing calves"],["Fri","Rings · ring leg raises · muscle-ups · weighted pull-ups 5 sets, ring dips 3, face pulls, side raises"],["Sat","HIIT · N4×4 or swim · ab Tabata, or tennis"],["Sun","Zone 2 run (10–15 km) or rest"]],
+      note:"<b>Tennis</b> replaces a HIIT day, never adds to them. <b>Tuesday:</b> no sprints in any cardio, since Monday has the Nordics.",
+      princ:[STRUCT.replace("the 10-min daily","the day's 10-min core block")].concat(COMMON).concat(["<b>Iron and rings:</b> barbell for bench, row and OHP, where loading matters; rings for muscle-ups, pull-ups and dips.","<b>Core warm-ups:</b> stop a couple of reps short of failure, so you can still brace on the key lifts.","<b>Grip and lower back:</b> straps on heavy RDLs. Rows come on Tuesday, well away from Thursday's RDLs."])},
     d3:{name:"3-day",sub:"3 full-body days",D:D3,
       lede:"FB3: three full-body days of main lifts only, with HIIT on Tuesday and Thursday and an easy long run on Saturday. Accessories are replaced by your dailies.",
       week:[["Mon","Day 1 · box jumps · front squat, dips, pull-ups, Nordics"],["Tue","HIIT (bike or swim)"],["Wed","Day 2 · KB swings · RDL, OHP, weighted chin-ups"],["Thu","HIIT (sprints, bike or swim)"],["Fri","Day 3 · BSS, incline press, incline row"],["Sat","Easy long run, or tennis"],["Sun","Rest"]],
@@ -286,14 +288,14 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     return r[3];
   }
   function exRow(tag,name,rx,note){
-    var lbl={main:"key",sup:"support",pow:"primer",acc:"warm-up",run:"cardio",daily:"daily"}[tag];
+    var lbl={main:"key",sup:"support",pow:"primer",acc:"warm-up",run:"cardio",daily:"daily",skill:"skill"}[tag];
     return '<div class="ex"><div class="nm"><span class="tag t-'+tag+'">'+lbl+'</span>'+esc(name)+'</div><div class="rx">'+esc(rx||"")+'</div>'+(note?'<div class="sub">'+esc(note)+'</div>':'')+'</div>';
   }
   function renderSeason(){
     document.getElementById("seasonEyebrow").textContent="Season "+SEASON.n+" · Week "+wk+" of "+WEEKS;
     document.getElementById("seasonTitle").textContent=FOCUS[SEASON.focus]+" season";
-    document.getElementById("dailies").innerHTML=pick("selWarm","10-min daily",act.warm)+pick("selFin","5-min daily",act.fin)+pick("selStr","3-min daily",act.stretch,STRETCH);
-    document.getElementById("selWarm").onchange=function(){act.warm=this.value;store("daily-warm",act.warm);renderSession();};
+    document.getElementById("dailies").innerHTML=(SPLITS[sp].lotr?'<p class="note" style="margin:0">10-min: the day\'s core block (LOTR)</p>':pick("selWarm","10-min daily",act.warm))+pick("selFin","5-min daily",act.fin)+pick("selStr","3-min daily",act.stretch,STRETCH);
+    if(document.getElementById("selWarm")) document.getElementById("selWarm").onchange=function(){act.warm=this.value;store("daily-warm",act.warm);renderSession();};
     document.getElementById("selFin").onchange=function(){act.fin=this.value;store("daily-fin",act.fin);renderSession();};
     document.getElementById("selStr").onchange=function(){act.stretch=this.value;store("daily-stretch",act.stretch);renderSession();};
   }
@@ -338,7 +340,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
       h+='<div id="fin"></div><div class="row" style="margin:10px 0"><button class="pill" id="finBtn">Add cardio</button><button class="pill" id="finHide" hidden>Remove</button></div>';
       h+=exRow("daily","3-min daily","3 min");
     } else {
-      h+='<p>'+esc(s.text)+'</p>'+exRow("daily","10-min daily","10 min")+exRow("daily","5-min daily","5 min")+exRow("daily","3-min daily","3 min");
+      h+='<p>'+esc(s.text)+'</p>'+(SPLITS[sp].lotr?"":exRow("daily","10-min daily","10 min"))+exRow("daily","5-min daily","5 min")+exRow("daily","3-min daily","3 min");
     }
     document.getElementById("session").innerHTML=h;
     var b=document.getElementById("finBtn");
@@ -353,7 +355,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
       :"Size focus: straight sets of 8–12 with shorter rests. When every set hits 12, add load next time.";
     document.getElementById("menu").innerHTML='<tr><th>Area</th><th>Options</th></tr>'+MENU.concat([["Stretches (3-min)",STRETCH[0][1]]]).map(function(m){return '<tr><td>'+esc(m[0])+'</td><td>'+esc(m[1].join(", "))+'</td></tr>';}).join("");
   }
-  document.getElementById("splits").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;sp=b.dataset.s;store("proto-split",sp);renderSplit();renderPickers();renderSession();});
+  document.getElementById("splits").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;sp=b.dataset.s;store("proto-split",sp);renderSeason();renderSplit();renderPickers();renderSession();});
   document.getElementById("weeks").addEventListener("click",function(e){var b=e.target.closest("[data-w]");if(!b)return;wk=+b.dataset.w;store("season-week",String(wk));renderSeason();renderPickers();renderSession();});
   document.getElementById("days").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;day=b.dataset.d;store("fb-day",day);renderPickers();renderSession();});
   renderSeason();renderSplit();renderPickers();renderSession();renderProg();
