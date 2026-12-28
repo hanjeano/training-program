@@ -87,11 +87,6 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     <p class="lede"><span id="lede"></span> <a href="../meals.html">Meals →</a></p>
   </header>
 
-  <section class="card season" aria-label="This season">
-    <div class="eyebrow" id="seasonEyebrow"></div>
-    <h2 id="seasonTitle"></h2>
-    <div class="dailies" id="dailies"></div>
-  </section>
 
   <section class="card picker" aria-label="Choose a session">
     <div id="splitWrap"><div class="eyebrow">Days a week</div>
@@ -288,6 +283,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     return '<div class="ex"><div class="nm"><span class="tag t-'+tag+'">'+lbl+'</span>'+esc(name)+'</div><div class="rx">'+esc(rx||"")+'</div>'+(note?'<div class="sub">'+esc(note)+'</div>':'')+'</div>';
   }
   function renderSeason(){
+    if(!document.getElementById("seasonEyebrow")) return;
     document.getElementById("seasonEyebrow").textContent="Season "+SEASON.n+" · Week "+wk+" of "+WEEKS;
     document.getElementById("seasonTitle").textContent=FOCUS[SEASON.focus]+" season";
     document.getElementById("dailies").innerHTML="";
