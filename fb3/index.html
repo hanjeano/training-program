@@ -99,39 +99,6 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
 
   <article class="card" id="session" aria-live="polite"></article>
 
-  <section>
-    <h2>The plan</h2>
-    <div class="rules" style="margin-top:12px">
-      <div class="card">
-        <h3>Week</h3>
-        <div class="tbl"><table id="weektbl"></table></div>
-        <p class="note" style="margin-top:8px" id="weeknote"></p>
-      </div>
-      <div class="card">
-        <h3>Main lifts · rep ranges</h3>
-        <p class="note" style="margin-top:6px">Your go-to rep ranges for each lift. 10 sets for all.</p>
-        <div class="tbl"><table>
-          <tr><th>Lift</th><th>Reps</th></tr>
-          <tr><td>Squat</td><td class="num">30 / 20 / 10 / 6 / 3 / 1</td></tr>
-          <tr><td>Bench</td><td class="num">30 / 20 / 10 / 6 / 3 / 1</td></tr>
-          <tr><td>RDL</td><td class="num">30 / 20 / 10 / 6 / 3 / 1</td></tr>
-          <tr><td>Dips</td><td class="num">10–30</td></tr>
-          <tr><td>OHP</td><td class="num">10</td></tr>
-          <tr><td>Pull-ups</td><td class="num">10</td></tr>
-          <tr><td>Rows</td><td class="num">10–25</td></tr>
-        </table></div>
-      </div>
-      <div class="card">
-        <h3>Season</h3>
-        <div class="tbl"><table id="prog"></table></div>
-        <p class="note" style="margin-top:8px" id="prognote"></p>
-      </div>
-      <div class="card">
-        <h3>Principles</h3>
-        <ul id="princ"></ul>
-      </div>
-    </div>
-  </section>
 </div>
 <script>
 (function(){
@@ -284,9 +251,9 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     document.getElementById("splits").innerHTML=Object.keys(SPLITS).map(function(k){return '<button class="pill" data-s="'+k+'" aria-pressed="'+(k===sp)+'">'+SPLITS[k].name+'</button>';}).join("");
     document.getElementById("sub").textContent=S.sub;
     document.getElementById("lede").textContent=S.lede;
-    document.getElementById("weektbl").innerHTML='<tr><th>Day</th><th>Session</th></tr>'+S.week.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>';}).join("");
-    document.getElementById("weeknote").innerHTML=S.note;
-    document.getElementById("princ").innerHTML=S.princ.map(function(x){return '<li>'+x+'</li>';}).join("");
+    if(document.getElementById("weektbl")) document.getElementById("weektbl").innerHTML='<tr><th>Day</th><th>Session</th></tr>'+S.week.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>';}).join("");
+    if(document.getElementById("weeknote")) document.getElementById("weeknote").innerHTML=S.note;
+    if(document.getElementById("princ")) document.getElementById("princ").innerHTML=S.princ.map(function(x){return '<li>'+x+'</li>';}).join("");
   }
   function renderPickers(){
     var h="";
@@ -327,8 +294,8 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   function renderProg(){
     var h='<tr><th>Week</th><th>Focus</th></tr>';
     for(var w=1;w<=WEEKS;w++)h+='<tr class="'+({dl:"dl",test:"top",build:""})[phase(w)]+'"><td class="num">'+w+'</td><td>'+esc(effort(w))+'</td></tr>';
-    document.getElementById("prog").innerHTML=h;
-    document.getElementById("prognote").textContent=SEASON.focus==="strength"
+    if(document.getElementById("prog")) document.getElementById("prog").innerHTML=h;
+    if(document.getElementById("prognote")) document.getElementById("prognote").textContent=SEASON.focus==="strength"
       ?"Strength focus: work up to a top set of 3–5, then back-off sets of 6–8 at about 85% of it. When the top set hits 5, add 2.5 kg (upper) or 5 kg (lower) next time."
       :"Size focus: straight sets of 8–12 with shorter rests. When every set hits 12, add load next time.";
     if(document.getElementById("menu")) document.getElementById("menu").innerHTML='<tr><th>Area</th><th>Options</th></tr>'+MENU.concat([["Stretches (3-min)",STRETCH[0][1]]]).map(function(m){return '<tr><td>'+esc(m[0])+'</td><td>'+esc(m[1].join(", "))+'</td></tr>';}).join("");
