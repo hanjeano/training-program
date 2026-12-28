@@ -63,7 +63,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rx{font-family:var(--f-num);font-size:.8rem;color:var(--muted);text-align:right;white-space:pre;font-variant-numeric:tabular-nums}
 .sub{grid-column:1 / -1;font-size:.85rem;color:var(--muted)}
 .tag{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:4px;margin-right:6px;vertical-align:2px}
-.t-main{background:var(--main-bg);color:var(--main)} .t-pow{background:var(--pow-bg);color:var(--pow)} .t-acc{background:var(--bg);color:var(--muted)} .t-skill{background:var(--acc-bg);color:var(--acc)} .t-ss1,.t-ss2,.t-ss3{background:var(--main-bg);color:var(--main)} .t-ss4{background:var(--pow-bg);color:var(--pow)} .t-run{background:var(--run-bg);color:var(--run)} .t-sup{background:var(--main-bg);color:var(--main);opacity:.8} .t-daily{background:var(--acc-bg);color:var(--acc)} .t-opt{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.t-main{background:var(--main-bg);color:var(--main)} .t-pow{background:var(--pow-bg);color:var(--pow)} .t-acc{background:var(--bg);color:var(--muted)} .t-skill{background:var(--acc-bg);color:var(--acc)} .t-ss1,.t-ss2,.t-ss3{background:var(--main-bg);color:var(--main)} .t-ss4{background:var(--pow-bg);color:var(--pow)} .t-run{background:var(--run-bg);color:var(--run)} .t-sup{background:var(--main-bg);color:var(--main);opacity:.8} .t-daily{background:var(--acc-bg);color:var(--acc)} .t-opt{background:var(--bg);color:var(--muted);border:1px dashed var(--line)} .t-mob{background:var(--run-bg);color:var(--run)}
 .season{display:flex;flex-direction:column;gap:4px;border-color:var(--acc)} .dailies{margin-top:8px;display:flex;flex-direction:column;gap:8px}
 .pickd{display:flex;align-items:center;gap:8px;flex-wrap:wrap} .pickd .tag{min-width:7.2em;text-align:center;margin-right:0} .pickd select{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px;flex:1;min-width:0}
 ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
@@ -196,13 +196,14 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   // The Formula: two ring days and one leg day that alternates A (odd weeks) and B (even weeks)
   var LEGA={t:"Legs A · Back squat",rows:[CORE("Obliques"),JUMP,["main","Back squat","4",null,"Build up safely. Clean reps to depth before adding weight."],["sup","Hyperextensions",null,"2–3 × 10–15"],["sup","Walking lunges",null,"2–3 × 10–12/leg"],["sup","Nordic curls",null,"2–3 × 3–6"],["sup","Sissy squats",null,"2–3 × 8–12"],["sup","Seated calf raises",null,"3 × 15–20"]]};
   var LEGB={t:"Legs B · RDL",rows:[CORE("Obliques"),KBS,["main","RDL","4",null,"Straps are fine on heavy sets."],["sup","Pistols",null,"2–3 × 5–8/leg"],["sup","Bulgarian split squats",null,"2–3 × 8–10/leg"],["sup","Nordic curls",null,"2–3 × 3–6"],["sup","Reverse Nordics",null,"2–3 × 6–10"],["sup","Standing calf raises",null,"3 × 12–15"]]};
+  var HM=[["skill","Handstands","5–10 min"],["mob","Mobility: hips, hamstrings, shoulders","5–10 min"]];
   var DF={
     "1":{t:"Upper A · Pull-ups",rows:[CORE("Hanging leg raises / skin the cats"),["pow","Med-ball rotational throws",null,"3 × 5/side"],["skill","Muscle-ups (fresh, clean reps)",null,"3–5 × 1–3"],["main","Weighted pull-ups","4"],["sup","Ring push-ups",null,"3 × 8–15"],["sup","Pike push-ups",null,"3 × 8–12"],["sup","Ring face pulls",null,"3 × 12–15"],["opt","Triceps",null,"2–3 × 10–12"]]},
-    "2":{t:"HIIT or tennis",text:"Norwegian 4×4, sprints, bike or swim intervals, or play tennis. Sprints are fine today."},
+    "2":{t:"HIIT or tennis",extra:HM,text:"Norwegian 4×4, sprints, bike or swim intervals, or play tennis. Sprints are fine today."},
     "3":function(w){return w%2?LEGA:LEGB;},
-    "4":{t:"Easy cardio",text:"An easy run, ride or swim, or tennis. No sprints: yesterday was Nordics."},
+    "4":{t:"Easy cardio",extra:HM,text:"An easy run, ride or swim, or tennis. No sprints: yesterday was Nordics."},
     "5":{t:"Upper B · Dips",rows:[CORE("Ring leg raises / skin the cats"),["pow","Carries (farmers or suitcase)",null,"3 × 30–40 m"],["skill","Muscle-ups (fresh, clean reps)",null,"3–5 × 1–3"],["main","Weighted dips","4"],["sup","Ring rows (feet elevated or weighted)",null,"3–4 × 8–12"],["sup","Handstand push-ups (progression)",null,"3 × 3–8"],["sup","Chin-ups (bodyweight)",null,"3 × 6–10"],["opt","Biceps",null,"2–3 × 10–12"]]},
-    "6":{t:"HIIT, tennis or a run",text:"Intervals, tennis, or an easy run. Your choice."},
+    "6":{t:"HIIT, tennis or a run",extra:HM,text:"Intervals, tennis, or an easy run. Your choice."},
     "7":{t:"Rest or Zone 2",text:"Full rest, or an easy Zone 2 run at a pace you could chat at."}
   };
   var SAFE={formula:{"3":"sh","4":"s"}};
@@ -237,9 +238,9 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   var SPLITS={
     formula:{name:"The Formula",sub:"two ring days, one leg day",D:DF,lotr:true,
       lede:"Two ring days of weighted calisthenics and one proper leg day that alternates A and B each week, with cardio and tennis around them. Each session opens with 10 minutes of core work.",
-      week:[["Mon","Upper A · rotations · muscle-ups · weighted pull-ups, ring push-ups, pike push-ups, face pulls"],["Tue","HIIT or tennis"],["Wed","Legs · A (odd weeks): box jumps · back squat 4, hypers, lunges, Nordics, sissy squats, seated calves · B (even weeks): KB swings · RDL 4, pistols, BSS, Nordics, reverse Nordics, standing calves"],["Thu","Easy cardio (no sprints)"],["Fri","Upper B · carries · muscle-ups · weighted dips, ring rows, handstand push-ups, chin-ups"],["Sat","HIIT, tennis or a run"],["Sun","Rest or Zone 2"]],
+      week:[["Mon","Upper A · rotations · muscle-ups · weighted pull-ups, ring push-ups, pike push-ups, face pulls"],["Tue","HIIT or tennis · handstands + mobility"],["Wed","Legs · A (odd weeks): box jumps · back squat 4, hypers, lunges, Nordics, sissy squats, seated calves · B (even weeks): KB swings · RDL 4, pistols, BSS, Nordics, reverse Nordics, standing calves"],["Thu","Easy cardio (no sprints) · handstands + mobility"],["Fri","Upper B · carries · muscle-ups · weighted dips, ring rows, handstand push-ups, chin-ups"],["Sat","HIIT, tennis or a run · handstands + mobility"],["Sun","Rest or Zone 2"]],
       note:"<b>Core warm-ups:</b> hanging or ring leg raises and skin the cats on ring days, obliques on leg day. <b>Arms:</b> triceps (Upper A) and biceps (Upper B) are optional extras.",
-      princ:["<b>Every session:</b> 10-min core block + dynamic stretching → primer → key lift → support work. Cardio after it is optional.","<b>Calisthenics first:</b> weighted pull-ups and weighted dips are the upper-body key lifts. Load them with a belt, in small steps.","<b>One proper leg day:</b> every week covers a squat, a hinge, a lunge, knee extension, hamstring curl and calves. Only the heavy barbell lift alternates: back squat in odd weeks, RDL in even weeks.","<b>Muscle-ups twice a week,</b> fresh, before the key lift.","<b>Hamstrings:</b> Nordics every leg day, so no sprints on Thursday.","<b>Seasons:</b> 12 weeks with a focus (strength or size)."]}
+      princ:["<b>Every session:</b> 10-min core block + dynamic stretching → primer → key lift → support work. Cardio after it is optional.","<b>Calisthenics first:</b> weighted pull-ups and weighted dips are the upper-body key lifts. Load them with a belt, in small steps.","<b>One proper leg day:</b> every week covers a squat, a hinge, a lunge, knee extension, hamstring curl and calves. Only the heavy barbell lift alternates: back squat in odd weeks, RDL in even weeks.","<b>Muscle-ups twice a week,</b> fresh, before the key lift.","<b>Handstands and mobility:</b> 5–10 min each on Tuesday, Thursday and Saturday, alongside the cardio.","<b>Hamstrings:</b> Nordics every leg day, so no sprints on Thursday.","<b>Seasons:</b> 12 weeks with a focus (strength or size)."]}
   };
 
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
@@ -279,7 +280,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     return r[3];
   }
   function exRow(tag,name,rx,note){
-    var lbl={main:"key",sup:"support",pow:"primer",acc:"warm-up",run:"cardio",daily:"daily",skill:"skill",opt:"optional"}[tag];
+    var lbl={main:"key",sup:"support",pow:"primer",acc:"warm-up",run:"cardio",daily:"daily",skill:"skill",opt:"optional",mob:"mobility"}[tag];
     return '<div class="ex"><div class="nm"><span class="tag t-'+tag+'">'+lbl+'</span>'+esc(name)+'</div><div class="rx">'+esc(rx||"")+'</div>'+(note?'<div class="sub">'+esc(note)+'</div>':'')+'</div>';
   }
   function renderSeason(){
@@ -328,7 +329,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
       s.rows.forEach(function(r){h+=exRow(r[0],r[1],rxFor(r),r[4]);});
       h+='<div id="fin"></div><div class="row" style="margin:10px 0"><button class="pill" id="finBtn">Add cardio</button><button class="pill" id="finHide" hidden>Remove</button></div>';
     } else {
-      h+='<p>'+esc(s.text)+'</p>';
+      h+='<p>'+esc(s.text)+'</p>'+(s.extra||[]).map(function(x){return exRow(x[0],x[1],x[2]);}).join("");
     }
     document.getElementById("session").innerHTML=h;
     var b=document.getElementById("finBtn");
