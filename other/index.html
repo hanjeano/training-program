@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Other splits · My Training Program</title>
+<meta name="description" content="Training programs, a workout library and food guidance.">
+<meta name="theme-color" content="#F3F5F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111513" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Training">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a short index — header, then one row per program, food last. */
+:root{
+  --bg:#F3F5F2; --surface:#FFFFFF; --ink:#18211C; --muted:#5B6760; --line:#D7DED9;
+  --a2p:#2457C5; --a2p-bg:#E3EBFA; --fbc:#C2410C; --fbc-bg:#FBE8DD; --food:#3F6B2F; --food-bg:#E5F0DD; --lib:#0F766E; --lib-bg:#DCF0EC; --fb3:#5B3CC4; --fb3-bg:#ECE7FB; --alg:#9D174D; --alg-bg:#F8E3EA;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111513; --surface:#1A201D; --ink:#E5ECE8; --muted:#9AA8A0; --line:#2D3631;
+  --a2p:#86A6F2; --a2p-bg:#1E2944; --fbc:#F28A55; --fbc-bg:#3A2316; --food:#9BCB84; --food-bg:#1F2E1A; --lib:#5EC8BA; --lib-bg:#12332F; --fb3:#B4A3F2; --fb3-bg:#2A2342; --alg:#F28DB5; --alg-bg:#3B1C29; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111513; --surface:#1A201D; --ink:#E5ECE8; --muted:#9AA8A0; --line:#2D3631;
+  --a2p:#86A6F2; --a2p-bg:#1E2944; --fbc:#F28A55; --fbc-bg:#3A2316; --food:#9BCB84; --food-bg:#1F2E1A; --lib:#5EC8BA; --lib-bg:#12332F; --fb3:#B4A3F2; --fb3-bg:#2A2342; --alg:#F28DB5; --alg-bg:#3B1C29; color-scheme:dark}
+body{margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:32px 56px;display:flex;flex-direction:column;gap:20px}
+h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:.01em;margin:0;line-height:1.02;text-wrap:balance}
+h1{font-size:3rem}
+h2{font-size:1.7rem}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.head{border-bottom:2px solid var(--ink);padding-bottom:14px;display:flex;flex-direction:column;gap:6px}
+.prog{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit}
+.prog:hover{border-color:var(--muted)}
+.prog:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.body{padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.desc{margin:0;color:var(--muted);max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.fact{font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.status{font-family:var(--f-num);font-size:.8rem;padding:3px 9px;border-radius:6px;background:var(--cbg);color:var(--c);font-variant-numeric:tabular-nums}
+.go{font-weight:600;color:var(--c)}
+.extra{font-size:.88rem;color:var(--muted)}
+.extra a{color:inherit;text-underline-offset:3px}
+.pd{--c:var(--food);--cbg:var(--food-bg)}
+.p2{--c:var(--a2p);--cbg:var(--a2p-bg)}
+.p3{--c:var(--fb3);--cbg:var(--fb3-bg)}
+.pl{--c:var(--lib);--cbg:var(--lib-bg)}
+.pa{--c:var(--alg);--cbg:var(--alg-bg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div class="eyebrow"><a href="../">My Training Program</a></div>
+    <h1>Other splits</h1>
+  </header>
+
+  <a class="prog pa" href="../formula/">
+    <div class="body">
+      <div class="top"><h2>The Formula</h2><span class="status">One leg day</span></div>
+      <p class="desc">Two ring days of weighted calisthenics and one proper leg day that alternates each week, with cardio and tennis around them.</p>
+      <div class="facts"><span class="fact">12-week seasons</span><span class="fact">2 ring days + 1 leg day</span><span class="fact">Tennis-friendly</span></div>
+      <span class="go">Open The Formula →</span>
+    </div>
+  </a>
+
+
+  <a class="prog p3" href="../fb3/">
+    <div class="body">
+      <div class="top"><h2>FB3</h2><span class="status">3 days</span></div>
+      <p class="desc">Three full-body days of main lifts, HIIT twice a week and an easy long run.</p>
+      <div class="facts"><span class="fact">3 full-body days</span><span class="fact">12-week seasons</span></div>
+      <span class="go">Open FB3 →</span>
+    </div>
+  </a>
+
+
+</div>
+</body>
+</html>
