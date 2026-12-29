@@ -63,7 +63,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rx{font-family:var(--f-num);font-size:.8rem;color:var(--muted);text-align:right;white-space:pre;font-variant-numeric:tabular-nums}
 .sub{grid-column:1 / -1;font-size:.85rem;color:var(--muted)}
 .tag{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:4px;margin-right:6px;vertical-align:2px}
-.t-main{background:var(--main-bg);color:var(--main)} .t-pow{background:var(--pow-bg);color:var(--pow)} .t-acc{background:var(--bg);color:var(--muted)} .t-skill{background:var(--acc-bg);color:var(--acc)} .t-ss1,.t-ss2,.t-ss3{background:var(--main-bg);color:var(--main)} .t-ss4{background:var(--pow-bg);color:var(--pow)} .t-run{background:var(--run-bg);color:var(--run)} .t-sup{background:var(--main-bg);color:var(--main);opacity:.8} .t-daily{background:var(--acc-bg);color:var(--acc)} .t-opt{background:var(--bg);color:var(--muted);border:1px dashed var(--line)} .t-mob{background:var(--run-bg);color:var(--run)}
+.t-main{background:var(--main-bg);color:var(--main)} .t-pow{background:var(--pow-bg);color:var(--pow)} .t-acc{background:var(--bg);color:var(--muted)} .t-skill{background:var(--acc-bg);color:var(--acc)} .t-ss1,.t-ss2,.t-ss3{background:var(--main-bg);color:var(--main)} .t-ss4{background:var(--pow-bg);color:var(--pow)} .t-run{background:var(--run-bg);color:var(--run)} .t-sup{background:var(--main-bg);color:var(--main);opacity:.8} .t-daily{background:var(--acc-bg);color:var(--acc)} .t-opt{background:var(--bg);color:var(--muted);border:1px dashed var(--line)} .t-mob{background:var(--run-bg);color:var(--run)} .t-emom{background:var(--run-bg);color:var(--run)}
 .season{display:flex;flex-direction:column;gap:4px;border-color:var(--acc)} .dailies{margin-top:8px;display:flex;flex-direction:column;gap:8px}
 .pickd{display:flex;align-items:center;gap:8px;flex-wrap:wrap} .pickd .tag{min-width:7.2em;text-align:center;margin-right:0} .pickd select{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px;flex:1;min-width:0}
 ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
@@ -89,7 +89,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
 
 
   <section class="card picker" aria-label="Choose a session">
-    <div id="splitWrap"><div class="eyebrow">Days a week</div>
+    <div id="splitWrap"><div class="eyebrow">Mode</div>
     <div class="row" id="splits" style="margin-bottom:4px"></div></div>
     <div class="eyebrow">Week</div>
     <div class="row" id="weeks"></div>
@@ -122,8 +122,8 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   function effort(w){
     var p=phase(w);
     if(p==="dl") return "Deload · half the sets, same weights, easy.";
-    if(p==="test") return "Test week · work up to a hard top set of 3–5 on each key lift. Support lifts: 2 easy sets.";
-    return "Build · stop "+RIR[w]+" rep"+(RIR[w]>1?"s":"")+" short of failure"+(SEASON.focus==="strength"?" on the top set; back-offs feel smooth.":" on every set.");
+    if(p==="test") return sp==="balanced"?"Test week · best clean reps on each key lift, 1 rep short of failure.":"Test week · work up to a hard top set of 3–5 on wtd pull-ups and dips. Legs: best clean reps, 1 short of failure.";
+    return "Build · stop "+RIR[w]+" rep"+(RIR[w]>1?"s":"")+" short of failure"+(SEASON.focus==="strength"&&sp!=="balanced"?" on the top set; back-offs feel smooth.":" on every set.");
   }
   // key-lift prescriptions by density (how many key lifts that day) and focus
   var KEY={strength:{1:"Top set 3–5 + 5–6 × 6–8",2:"Top set 3–5 + 3–4 × 6–8",3:"Top set 3–5 + 2–3 × 6–8"},
@@ -164,19 +164,34 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   // finisher safety: s = no running sprints (Nordics today or yesterday), h = no swings or hinging (RDL day)
   // The Formula: two ring days and one leg day that alternates A (odd weeks) and B (even weeks)
   var PRIM=["pow","Box jumps + KB swings",null,"3 × (3 + 5)"];
-  var LEGA={t:"Legs A",rows:[CORE("Obliques"),PRIM,["main","Back squat","4"],["main","RDL","3"],["sup","Cossack squats",null,"2–3 × 6–8/side"],["sup","Nordic curls",null,"2–3 × 3–6"],["sup","Sissy squats",null,"2–3 × 8–12"],["sup","Standing calf raises",null,"3 × 12–15"]]};
-  var LEGB={t:"Legs B",rows:[CORE("Obliques"),PRIM,["main","Back squat","4"],["main","RDL","3"],["sup","Pistols",null,"2–3 × 5–8/leg"],["sup","Nordic curls",null,"2–3 × 3–6"],["sup","Reverse Nordics",null,"2–3 × 6–10"],["sup","Seated calf raises",null,"3 × 15–20"]]};
+  var LEGA={t:"Legs A",rows:[CORE("Obliques"),PRIM,["main","Pistols",null,"3 × 6–8/leg"],["main","Back squat",null,"2 × 12–15"],["main","Loaded hyperextensions",null,"3 × 10–20"],["sup","Bulgarian split squats",null,"3 × 8–12/leg"],["sup","Nordic curls",null,"3 × 3–6"],["sup","Sissy squats",null,"3 × 8–15"],["sup","Standing calf raises",null,"3 × 10–12"]]};
+  var LEGB={t:"Legs B",rows:[CORE("Obliques"),PRIM,["main","Pistols",null,"3 × 6–8/leg"],["main","Back squat",null,"2 × 12–15"],["main","RDL",null,"3 × 8–12"],["sup","Cossack squats",null,"3 × 6–8/side"],["sup","Nordic curls",null,"3 × 3–6"],["sup","Reverse Nordics",null,"3 × 6–10"],["sup","Seated calf raises",null,"3 × 15–20"]]};
   var HM=[["skill","Handstands","5–10 min"],["mob","Mobility","5–10 min"]];
   var DF={
-    "1":{t:"Upper A · Wtd pull-ups",rows:[CORE("Hanging leg raises / skin the cats"),["pow","Med-ball rotational throws",null,"3 × 5/side"],["skill","HSPU progression",null,"3 × 3–8"],["skill","Muscle-ups",null,"3–5 × 1–3"],["main","Wtd pull-ups","4"],["sup","Ring rows",null,"3 × 8–12"],["sup","Ring push-ups",null,"2–3 × 8–15"],["sup","Ring face pulls",null,"3 × 12–15"],["opt","Triceps",null,"2–3 × 10–12"]]},
+    "1":{t:"Upper A · Wtd pull-ups",rows:[CORE("Hanging leg raises / skin the cats"),["skill","HSPU progression",null,"3 × 3–8"],["pow","Med-ball rotational throws",null,"3 × 5/side"],["skill","Muscle-ups",null,"3–5 × 1–3"],["main","Wtd pull-ups","4"],["sup","Ring rows",null,"3 × 8–12"],["sup","Ring push-ups",null,"2–3 × 8–15"],["sup","Ring face pulls",null,"3 × 12–15"],["opt","Triceps",null,"2–3 × 10–12"]]},
     "2":{t:"HIIT or tennis",extra:HM,text:"Norwegian 4×4, sprints, bike or swim intervals, or tennis."},
     "3":function(w){return w%2?LEGA:LEGB;},
     "4":{t:"Easy cardio",extra:HM,text:"Easy run, ride or swim, or tennis."},
-    "5":{t:"Upper B · Wtd dips",rows:[CORE("Ring leg raises / skin the cats"),["pow","Carries",null,"3 × 30–40 m"],["skill","HSPU progression",null,"3 × 3–8"],["skill","Muscle-ups",null,"3–5 × 1–3"],["main","Wtd dips","4"],["sup","Ring rows",null,"3 × 8–12"],["sup","Ring push-ups",null,"2–3 × 8–15"],["sup","Side raises",null,"3 × 12–15"],["opt","Biceps",null,"2–3 × 10–12"]]},
+    "5":{t:"Upper B · Wtd dips",rows:[CORE("Ring leg raises / skin the cats"),["skill","HSPU progression",null,"3 × 3–8"],["pow","Carries",null,"3 × 30–40 m"],["skill","Muscle-ups",null,"3–5 × 1–3"],["main","Wtd dips","4"],["sup","Ring rows",null,"3 × 8–12"],["sup","Ring push-ups",null,"2–3 × 8–15"],["sup","Side raises",null,"3 × 12–15"],["opt","Biceps",null,"2–3 × 10–12"]]},
     "6":{t:"HIIT, tennis or a run",extra:HM,text:"Intervals, tennis or an easy run."},
-    "7":{t:"Rest or optional legs",extra:[["sup","Bulgarian split squats","2–3 × 8–10/leg"],["sup","Hyperextensions","2–3 × 10–15"],["sup","Leg extensions","2–3 × 12–15"],["sup","Leg curls","2–3 × 10–12"],["sup","Walking lunges (finisher)","2–3 × 10–12/leg"]],text:"Rest, or an optional short leg session:"}
+    "7":{t:"Rest",text:"Full rest day."}
   };
-  var SAFE={formula:{"3":"sh","4":"s"}};
+  var HJ=[
+    ["Hanjeano","EMOM 30 · 10 rounds",["Min 1: 5 ring muscle-ups (or 5 pull-ups + 5 dips)","Min 2: 5 KB snatch-to-reverse-lunges per side","Min 3: 5 one-arm KB swings per side"]],
+    ["Hanjeano II","EMOM · 6–10 rounds",["Min 1: 3 ring muscle-ups (or 5 pull-ups + 5 dips)","Min 2: 5 one-arm KB swings + 5 KB thrusters, right arm","Min 3: 5 one-arm KB swings + 5 KB thrusters, left arm"]],
+    ["Hanjeano III","EMOM 30 · 6 rounds",["Min 1: 3–5 ring muscle-ups","Min 2: 5–6 KB rack Cossack squats per side","Min 3: 6–8 KB gorilla rows per arm","Min 4: 5 one-arm KB swings per side","Min 5: 3–5 slow skin the cats"]],
+    ["Hanjeano IV","EMOM 30 · 5 rounds",["Min 1: 5 KB snatches per side","Min 2: 5 KB Cossack squats per side","Min 3: 6–8 chin-ups","Min 4: 5 single-arm KB thrusters per side","Min 5: 10–12 single-arm KB rows","Min 6: 10–12 close-grip push-ups on the KB handle"]]
+  ];
+  var DB={
+    "1":{t:"Rings",rows:[CORE("Hanging leg raises / skin the cats"),["skill","HSPU progression",null,"3 × 3–8"],["skill","Muscle-ups",null,"3–5 × 1–3"],["main","Wtd dips",null,"3 × 6–10"],["main","Wtd pull-ups",null,"3 × 6–10"],["sup","Ring rows",null,"3 × 8–12"],["sup","Ring push-ups",null,"3 × 8–15"],["sup","Ring face pulls",null,"3 × 12–15"]]},
+    "2":{t:"Cardio or tennis",extra:HM,text:"Intervals, a run, a ride or tennis."},
+    "3":function(w){return w%2?LEGA:LEGB;},
+    "4":{t:"Easy cardio",extra:HM,text:"Easy run, ride or swim, or tennis."},
+    "5":function(w){var hj=HJ[(w-1)%4],dl=phase(w)==="dl";return {t:"Full body · "+hj[0],rows:[CORE("Ring leg raises / skin the cats"),["skill","HSPU progression",null,"3 × 3–8"],["pow","Med-ball rotational throws",null,"3 × 5/side"],["main",hj[0],null,hj[1]+(dl?" (half the rounds)":"")]].concat(hj[2].map(function(x){return ["emom",x,null,""];})).concat([["sup","Carries",null,"3 × 30–40 m"]])};},
+    "6":{t:"Tennis, a run or the Watt bike",extra:HM,text:"Tennis, a run or the Watt bike."},
+    "7":{t:"Rest",text:"Full rest day."}
+  };
+  var SAFE={formula:{"3":"sh","4":"s"},balanced:{"3":"sh","4":"s"}};
   // Conditioning pool. tags: U upper bias (legs stay fresh), L legs + engine (upper stays fresh), C core + cardio, K carries + holds.
   // flags: s = running sprints (not the day after Nordics), h = hinging (not after RDL or squat days).
   var COND=[
@@ -206,16 +221,17 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   var STRUCT="<b>Every session:</b> warm-up (the 10-min daily + dynamic stretching) → key lift(s) → support lift → finisher (the 5-min daily) → optional cardio → stretch (the 3-min daily).";
   var COMMON=["<b>Main lifts first:</b> nine fundamentals carry the program: bench, dips, row, back squat, BSS, OHP, pull-ups, RDL and Nordics. The 3-day uses its FB3 versions.","<b>Seasons:</b> 12 weeks. Each season sets a focus (strength or size) and three dailies: a 10-min one in the warm-up, a 5-min one as the finisher and a 3-min stretch to close.","<b>Back squat:</b> build up from 70–80 kg. Clean reps to depth before adding weight.","<b>Hamstrings:</b> never sprint on a Nordics day or the day after.","<b>Cardio:</b> optional at the end, 10–15 min, any style. No sprints on or after Nordics days, no swings on RDL days."];
   var SPLITS={
-    formula:{name:"The Formula",sub:"two ring days, one leg day",D:DF,lotr:true,
-      lede:"Two ring days of weighted calisthenics and one proper leg day that alternates A and B each week, with cardio and tennis around them. Each session opens with 10 minutes of core work.",
-      week:[["Mon","Upper A · rotations · HSPU progression · muscle-ups · wtd pull-ups, ring rows, ring push-ups, face pulls, triceps (optional)"],["Tue","HIIT or tennis · handstands + mobility"],["Wed","Legs · box jumps + KB swings · back squat 4, RDL 3 · A (odd weeks): Cossacks, Nordics, sissy squats, standing calves · B (even weeks): pistols, Nordics, reverse Nordics, seated calves"],["Thu","Easy cardio (no sprints) · handstands + mobility"],["Fri","Upper B · carries · HSPU progression · muscle-ups · wtd dips, ring rows, ring push-ups, side raises, biceps (optional)"],["Sat","HIIT, tennis or a run · handstands + mobility"],["Sun","Rest, or optional BSS, hyperextensions, leg extensions, leg curls, walking lunges finisher"]],
-      note:"<b>Core warm-ups:</b> hanging or ring leg raises and skin the cats on ring days, obliques on leg day. <b>Arms:</b> triceps (Upper A) and biceps (Upper B) are optional extras.",
-      princ:["<b>Every session:</b> 10-min core block + dynamic stretching → primer → key lift → support work. Cardio after it is optional.","<b>Calisthenics first:</b> weighted pull-ups and weighted dips are the upper-body key lifts. Load them with a belt, in small steps.","<b>One proper leg day:</b> every week covers a squat, a hinge, a lunge, knee extension, hamstring curl and calves. Only the heavy barbell lift alternates: back squat in odd weeks, RDL in even weeks.","<b>Muscle-ups twice a week,</b> fresh, before the key lift.","<b>Handstands and mobility:</b> 5–10 min each on Tuesday, Thursday and Saturday, alongside the cardio.","<b>Hamstrings:</b> Nordics every leg day, so no sprints on Thursday.","<b>Seasons:</b> 12 weeks with a focus (strength or size)."]}
+    formula:{name:"Strength",sub:"two ring days, one leg day",D:DF,lotr:true,
+      lede:"Strength: two ring days of weighted calisthenics and one proper leg day, with cardio, handstands and tennis around them.",
+      week:[],note:"",princ:[]},
+    balanced:{name:"Balanced",sub:"rings, legs, full body",D:DB,lotr:true,
+      lede:"Balanced: a rings day, a leg day and an explosive full-body day of rings and kettlebells, with cardio, handstands and tennis around them.",
+      week:[],note:"",princ:[]}
   };
 
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-  var sp="formula";
+  var sp=store("formula-mode"); if(sp!=="balanced") sp="formula";
   var wk=parseInt(store("season-week")||store("alg-week"),10); if(!(wk>=1&&wk<=WEEKS)) wk=1;
   var day=store("fb-day"); if(DOW.indexOf(day)<0) day="1";
   var D=SPLITS[sp].D, lastC=null;
@@ -250,7 +266,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     return r[3];
   }
   function exRow(tag,name,rx,note){
-    var lbl={main:"key",sup:"support",pow:"primer",acc:"warm-up",run:"cardio",daily:"daily",skill:"skill",opt:"optional",mob:"mobility"}[tag];
+    var lbl={main:"key",sup:"support",pow:"primer",acc:"warm-up",run:"cardio",daily:"daily",skill:"skill",opt:"optional",mob:"mobility",emom:"emom"}[tag];
     return '<div class="ex"><div class="nm"><span class="tag t-'+tag+'">'+lbl+'</span>'+esc(name)+'</div><div class="rx">'+esc(rx||"")+'</div>'+(note?'<div class="sub">'+esc(note)+'</div>':'')+'</div>';
   }
   function renderSeason(){
@@ -293,7 +309,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     var s=dayObj(day), p=phase(wk);
     var h='<div class="eyebrow">Week '+wk+' · '+DN[day]+'</div><h2>'+esc(s.t)+'</h2><div class="meta">';
     if(p==="dl")h+='<span class="chip dl">Deload</span>'; if(p==="test")h+='<span class="chip top">Test week</span>';
-    h+='<span class="chip">'+FOCUS[SEASON.focus]+'</span></div>';
+    h+='<span class="chip">'+SPLITS[sp].name+'</span></div>';
     if(s.rows){
       h+='<div class="effort">'+esc(effort(wk))+'</div>';
       s.rows.forEach(function(r){h+=exRow(r[0],r[1],rxFor(r));});
@@ -314,7 +330,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
       :"Size focus: straight sets of 8–12 with shorter rests. When every set hits 12, add load next time.";
     if(document.getElementById("menu")) document.getElementById("menu").innerHTML='<tr><th>Area</th><th>Options</th></tr>'+MENU.concat([["Stretches (3-min)",STRETCH[0][1]]]).map(function(m){return '<tr><td>'+esc(m[0])+'</td><td>'+esc(m[1].join(", "))+'</td></tr>';}).join("");
   }
-  document.getElementById("splits").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;sp=b.dataset.s;store("proto-split",sp);renderSeason();renderSplit();renderPickers();renderSession();});
+  document.getElementById("splits").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;sp=b.dataset.s;store("formula-mode",sp);renderSeason();renderSplit();renderPickers();renderSession();});
   document.getElementById("weeks").addEventListener("click",function(e){var b=e.target.closest("[data-w]");if(!b)return;wk=+b.dataset.w;store("season-week",String(wk));renderSeason();renderPickers();renderSession();});
   document.getElementById("days").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;day=b.dataset.d;store("fb-day",day);renderPickers();renderSession();});
   renderSeason();renderSplit();renderPickers();renderSession();renderProg();
