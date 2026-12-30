@@ -165,17 +165,20 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   // The Formula: two ring days and one leg day that alternates A (odd weeks) and B (even weeks)
   var PRIM=["pow","Box jumps + KB swings",null,"3 × (3 + 5)"];
   var LEGA={t:"Legs A",rows:[["acc","Jump rope, bike or rower + dynamic stretching",null,"7–10 min"],PRIM,["main","Pistols",null,"3 × 6–8/leg"],["main","Back squat",null,"2 × 12–15"],["main","Loaded hyperextensions",null,"3 × 10–20"],["sup","Bulgarian split squats",null,"3 × 8–12/leg"],["sup","Nordic curls",null,"3 × 3–6"],["sup","Sissy squats",null,"3 × 8–15"],["sup","Standing calf raises",null,"3 × 10–12"]]};
-  var LEGB={t:"Legs B",rows:[["acc","Jump rope, bike or rower + dynamic stretching",null,"7–10 min"],PRIM,["main","Pistols",null,"3 × 6–8/leg"],["main","Back squat",null,"2 × 12–15"],["main","RDL",null,"3 × 8–12"],["sup","Walking lunges / Cossacks",null,"3 × 8–12/leg"],["sup","Nordic curls",null,"3 × 3–6"],["sup","Reverse Nordics",null,"3 × 6–10"],["sup","Seated calf raises",null,"3 × 15–20"]]};
+  var LEGB={t:"Legs B",rows:[["acc","Jump rope, bike or rower + dynamic stretching",null,"7–10 min"],PRIM,["main","Pistols",null,"3 × 6–8/leg"],["main","Back squat",null,"2 × 12–15"],["main","RDL",null,"3 × 8–12"],["sup","Cossack squats",null,"3 × 6–8/side"],["sup","Nordic curls",null,"3 × 3–6"],["sup","Reverse Nordics",null,"3 × 6–10"],["sup","Seated calf raises",null,"3 × 15–20"]]};
   var HM=[["skill","Handstands","5–10 min"],["mob","Mobility","5–10 min"]];
+  var WUF=["acc","Jump rope, bike or rower + dynamic stretching",null,"7–10 min"];
+  var HM21=[["mob","HM21","21 min"]];
   var DF={
-    "1":{t:"Upper A · Wtd pull-ups",rows:[CORE("Hanging leg raises / skin the cats"),["skill","HSPU progression",null,"3 × 3–8"],["pow","Med-ball rotational throws",null,"3 × 5/side"],["skill","Muscle-ups",null,"3–5 × 1–3"],["main","Wtd pull-ups","4"],["sup","Ring rows",null,"3 × 8–12"],["sup","Ring push-ups",null,"2–3 × 8–15"],["sup","Ring face pulls",null,"3 × 12–15"],["opt","Triceps",null,"2–3 × 10–12"]]},
-    "2":{t:"HIIT or tennis",extra:HM,text:"Norwegian 4×4, sprints, bike or swim intervals, or tennis."},
+    "1":{t:"Rings · Wtd pull-ups",rows:[WUF,["pow","Bottoms-up KB halos + pullovers, med-ball rotations",null,"2–3 rounds"],["skill","Muscle-ups",null,"3–5 × 1–3"],["main","Wtd pull-ups","4"],["sup","Push-ups",null,"3 × 8–15"],["sup","Face pulls",null,"3 × 12–15"],["sup","OHP",null,"3 × 6–10"],["sup","Triceps extensions",null,"2–3 × 10–12"],["sup","Lateral raises",null,"2–3 × 12–15"]]},
+    "2":{t:"HM21 + run",extra:HM21,text:"Run."},
     "3":function(w){return w%2?LEGA:LEGB;},
-    "4":{t:"Easy cardio",extra:HM,text:"Easy run, ride or swim, or tennis."},
-    "5":{t:"Upper B · Wtd dips",rows:[CORE("Obliques"),["skill","HSPU progression",null,"3 × 3–8"],["pow","Carries",null,"3 × 30–40 m"],["skill","Muscle-ups",null,"3–5 × 1–3"],["main","Wtd dips","4"],["sup","Ring rows",null,"3 × 8–12"],["sup","Ring push-ups",null,"2–3 × 8–15"],["sup","Side raises",null,"3 × 12–15"],["opt","Biceps",null,"2–3 × 10–12"]]},
-    "6":{t:"HIIT, tennis or a run",extra:HM,text:"Intervals, tennis or an easy run."},
-    "7":{t:"Rest",text:"Full rest day."}
+    "4":{t:"HM21 + run",extra:HM21,text:"Easy run. No sprints: yesterday was Nordics."},
+    "5":{t:"Rings · Wtd dips",rows:[WUF,["pow","Bottoms-up KB press + carries",null,"3 × 5/side + 3 × 30–40 m"],["skill","Muscle-ups",null,"3–5 × 1–3"],["main","Wtd dips","4"],["sup","Chin-ups",null,"3 × 6–12"],["sup","Chest flyes",null,"3 × 10–15"],["sup","Rows",null,"3 × 8–12"],["sup","Pelican curls",null,"2–3 × 6–10"],["sup","Lateral raises",null,"2–3 × 12–15"]]},
+    "6":{t:"HM21 + run or bike",extra:HM21,text:"Run or bike."},
+    "7":{t:"Optional legs",extra:[["sup","Leg press","2–3 × 10–15"],["sup","Hyperextensions","2–3 × 10–15"],["sup","Leg curls","2–3 × 10–12"],["sup","Leg extensions","2–3 × 12–15"],["sup","Seated calf raises","3 × 15–20"]],text:"Rest, or an optional leg session:"}
   };
+
   var HJ=[
     ["Hanjeano","EMOM 30 · 10 rounds",["Min 1: 5 ring muscle-ups (or 5 pull-ups + 5 dips)","Min 2: 5 KB snatch-to-reverse-lunges per side","Min 3: 5 one-arm KB swings per side"]],
     ["Hanjeano II","EMOM · 6–10 rounds",["Min 1: 3 ring muscle-ups (or 5 pull-ups + 5 dips)","Min 2: 5 one-arm KB swings + 5 KB thrusters, right arm","Min 3: 5 one-arm KB swings + 5 KB thrusters, left arm"]],
@@ -191,7 +194,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     "6":{t:"Tennis, a run or the Watt bike",extra:HM,text:"Tennis, a run or the Watt bike."},
     "7":{t:"Rest",text:"Full rest day."}
   };
-  var SAFE={formula:{"3":"sh","4":"s"},balanced:{"3":"sh","4":"s"}};
+  var SAFE={formula:{"3":"sh","4":"s"}};
   // Conditioning pool. tags: U upper bias (legs stay fresh), L legs + engine (upper stays fresh), C core + cardio, K carries + holds.
   // flags: s = running sprints (not the day after Nordics), h = hinging (not after RDL or squat days).
   var COND=[
@@ -221,17 +224,15 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   var STRUCT="<b>Every session:</b> warm-up (the 10-min daily + dynamic stretching) → key lift(s) → support lift → finisher (the 5-min daily) → optional cardio → stretch (the 3-min daily).";
   var COMMON=["<b>Main lifts first:</b> nine fundamentals carry the program: bench, dips, row, back squat, BSS, OHP, pull-ups, RDL and Nordics. The 3-day uses its FB3 versions.","<b>Seasons:</b> 12 weeks. Each season sets a focus (strength or size) and three dailies: a 10-min one in the warm-up, a 5-min one as the finisher and a 3-min stretch to close.","<b>Back squat:</b> build up from 70–80 kg. Clean reps to depth before adding weight.","<b>Hamstrings:</b> never sprint on a Nordics day or the day after.","<b>Cardio:</b> optional at the end, 10–15 min, any style. No sprints on or after Nordics days, no swings on RDL days."];
   var SPLITS={
-    formula:{name:"Strength",sub:"two ring days, one leg day",D:DF,lotr:true,
-      lede:"Strength: two ring days of weighted calisthenics and one proper leg day, with cardio, handstands and tennis around them.",
-      week:[],note:"",princ:[]},
-    balanced:{name:"Balanced",sub:"rings, legs, full body",D:DB,lotr:true,
-      lede:"Balanced: a rings day, a leg day and an explosive full-body day of rings and kettlebells, with cardio, handstands and tennis around them.",
+    formula:{name:"The Formula",sub:"rings, legs, rings",D:DF,
+      lede:"Two ring days and one leg day, with HM21 and running in between.",
       week:[],note:"",princ:[]}
   };
 
+
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-  var sp=store("formula-mode"); if(sp!=="balanced") sp="formula";
+  var sp="formula";
   var wk=parseInt(store("season-week")||store("alg-week"),10); if(!(wk>=1&&wk<=WEEKS)) wk=1;
   var day=store("fb-day"); if(DOW.indexOf(day)<0) day="1";
   var D=SPLITS[sp].D, lastC=null;
