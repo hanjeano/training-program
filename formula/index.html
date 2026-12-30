@@ -162,17 +162,16 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     "7":{t:"Rest",text:"Full rest day."}
   };
   // finisher safety: s = no running sprints (Nordics today or yesterday), h = no swings or hinging (RDL day)
-  // The Formula: two ring days and one leg day that alternates A (odd weeks) and B (even weeks)
+  // The Formula: two ring days and one leg day
   var PRIM=["pow","Box jumps + KB swings",null,"3 × (3 + 5)"];
-  var LEGA={t:"Legs A",rows:[["acc","Jump rope, bike or rower + dynamic stretching",null,"7–10 min"],PRIM,["main","Pistols",null,"3 × 6–8/leg"],["main","Back squat",null,"2 × 12–15"],["main","Loaded hyperextensions",null,"3 × 10–20"],["sup","Bulgarian split squats",null,"3 × 8–12/leg"],["sup","Nordic curls",null,"3 × 3–6"],["sup","Sissy squats",null,"3 × 8–15"],["sup","Standing calf raises",null,"3 × 10–12"]]};
-  var LEGB={t:"Legs B",rows:[["acc","Jump rope, bike or rower + dynamic stretching",null,"7–10 min"],PRIM,["main","Pistols",null,"3 × 6–8/leg"],["main","Back squat",null,"2 × 12–15"],["main","RDL",null,"3 × 8–12"],["sup","Cossack squats",null,"3 × 6–8/side"],["sup","Nordic curls",null,"3 × 3–6"],["sup","Reverse Nordics",null,"3 × 6–10"],["sup","Seated calf raises",null,"3 × 15–20"]]};
+  var LEG={t:"Legs",nocardio:true,rows:[["acc","Jump rope, bike or rower + dynamic stretching",null,"7–10 min"],PRIM,["skill","Pistols",null,"3 × 6–8/leg"],["main","Back squat",null,"3–4 × 6–12"],["main","RDL",null,"3–4 × 6–12"],["main","Bulgarian split squats",null,"3–4 × 6–12/leg"],["sup","Nordic curls",null,"3 × 3–6"],["sup","Sissy / Reverse Nordics",null,"3 × 6–12"],["sup","Calf raises",null,"3 × 10–15"],["sup","Obliques",null,"3 × 10–15/side"]]};
   var HM=[["skill","Handstands","5–10 min"],["mob","Mobility","5–10 min"]];
   var WUF=["acc","Jump rope, bike or rower + dynamic stretching",null,"7–10 min"];
   var HM21=[["mob","HM21","21 min"]];
   var DF={
     "1":{t:"Rings · Wtd pull-ups",rows:[WUF,["pow","Bottoms-up KB halos + pullovers, med-ball rotations",null,"2–3 rounds"],["skill","Muscle-ups",null,"3–5 × 1–3"],["main","Wtd pull-ups","4"],["sup","Push-ups",null,"3 × 8–15"],["sup","Face pulls",null,"3 × 12–15"],["sup","OHP",null,"3 × 6–10"],["sup","Triceps extensions",null,"2–3 × 10–12"],["sup","Lateral raises",null,"2–3 × 12–15"]]},
     "2":{t:"HM21 + run",extra:HM21,text:"Run."},
-    "3":function(w){return w%2?LEGA:LEGB;},
+    "3":LEG,
     "4":{t:"HM21 + run",extra:HM21,text:"Easy run. No sprints: yesterday was Nordics."},
     "5":{t:"Rings · Wtd dips",rows:[WUF,["pow","Bottoms-up KB press + carries",null,"3 × 5/side + 3 × 30–40 m"],["skill","Muscle-ups",null,"3–5 × 1–3"],["main","Wtd dips","4"],["sup","Chin-ups",null,"3 × 6–12"],["sup","Chest flyes",null,"3 × 10–15"],["sup","Rows",null,"3 × 8–12"],["sup","Pelican curls",null,"2–3 × 6–10"],["sup","Lateral raises",null,"2–3 × 12–15"]]},
     "6":{t:"HM21 + run or bike",extra:HM21,text:"Run or bike."},
@@ -188,7 +187,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   var DB={
     "1":{t:"Rings",rows:[CORE("Hanging leg raises / skin the cats"),["skill","HSPU progression",null,"3 × 3–8"],["skill","Muscle-ups",null,"3–5 × 1–3"],["main","Wtd dips",null,"3 × 6–10"],["main","Wtd pull-ups",null,"3 × 6–10"],["sup","Ring rows",null,"3 × 8–12"],["sup","Ring push-ups",null,"3 × 8–15"],["sup","Ring face pulls",null,"3 × 12–15"]]},
     "2":{t:"Cardio or tennis",extra:HM,text:"Intervals, a run, a ride or tennis."},
-    "3":function(w){return w%2?LEGA:LEGB;},
+    "3":LEG,
     "4":{t:"Easy cardio",extra:HM,text:"Easy run, ride or swim, or tennis."},
     "5":function(w){var hj=HJ[(w-1)%4],dl=phase(w)==="dl";return {t:"Full body · "+hj[0],rows:[CORE("Obliques"),["skill","HSPU progression",null,"3 × 3–8"],["pow","Med-ball rotational throws",null,"3 × 5/side"],["main",hj[0],null,hj[1]+(dl?" (half the rounds)":"")]].concat(hj[2].map(function(x){return ["emom",x,null,""];})).concat([["sup","Carries",null,"3 × 30–40 m"]])};},
     "6":{t:"Tennis, a run or the Watt bike",extra:HM,text:"Tennis, a run or the Watt bike."},
@@ -314,7 +313,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     if(s.rows){
       h+='<div class="effort">'+esc(effort(wk))+'</div>';
       s.rows.forEach(function(r){h+=exRow(r[0],r[1],rxFor(r));});
-      h+='<div id="fin"></div><div class="row" style="margin:10px 0"><button class="pill" id="finBtn">Add cardio</button><button class="pill" id="finHide" hidden>Remove</button></div>';
+      if(!s.nocardio)h+='<div id="fin"></div><div class="row" style="margin:10px 0"><button class="pill" id="finBtn">Add cardio</button><button class="pill" id="finHide" hidden>Remove</button></div>';
     } else {
       h+='<p>'+esc(s.text)+'</p>'+(s.extra||[]).map(function(x){return exRow(x[0],x[1],x[2]);}).join("");
     }
