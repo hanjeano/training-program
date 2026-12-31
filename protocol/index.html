@@ -194,11 +194,11 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   var WUG=["acc","Jump rope, bike or rower + dynamic stretching",null,"7–10 min"];
   var OFF={t:"HIIT or sport + HM21",extra:[["run","HIIT or sport",""],["mob","HM21: handstands + mobility","21 min"]],text:""};
   var DPR={
-    "1":{t:"Lower · Squat",nocardio:true,rows:[WUG,["pow","Box jumps + Cossacks",null,"3 × (3 + 5/side)"],["main","Back squat",null,"3–4 × 6–12"],["skill","Pistols",null,"3 × 6–8/leg"],["sup","Hyperextensions",null,"3 × 10–20"],["sup","Hamstring curls",null,"3 × 8–12"],["sup","Sissy squats",null,"3 × 8–15"],["sup","Standing calf raises",null,"3 × 10–12"]]},
+    "1":{t:"Lower · Squat",nocardio:true,rows:[WUG,["pow","Box jumps + Cossacks",null,"3 × (3 + 5/side)"],["main","Back squat",null,"3–4 × 6–12"],["skill","Pistols",null,"3 × 6–8/leg"],["sup","Hyperextensions",null,"3 × 10–20"],["sup","Nordic curls",null,"3 × 3–6"],["sup","Reverse Nordics",null,"3 × 8–12"],["sup","Standing calf raises",null,"3 × 10–12"]]},
     "2":OFF,
     "3":{t:"Upper · Iron",rows:[WUG,["skill","Bar muscle-ups",null,"3–5 × 1–3"],["main","Overhead press",null,"3 × 6–8"],["main","Chin-ups",null,"3 × 8–10"],["main","Bench press",null,"3 × 8–10"],["main","Row",null,"3 × 8–10"],["sup","Triceps push-downs",null,"3 × 12–15"],["sup","Preacher curls",null,"3 × 8–12"],["sup","Lateral raises",null,"3 × 12–15"],["sup","Rear-delt flyes",null,"3 × 15–20"]]},
     "4":OFF,
-    "5":{t:"Lower · Hinge",nocardio:true,rows:[WUG,["pow","KB swings + Cossacks",null,"3 × (10 + 5/side)"],["main","Romanian deadlift",null,"3–4 × 6–12"],["main","Bulgarian split squats",null,"2 × 6–12/leg"],["sup","Nordic curls",null,"3 × 3–6"],["sup","Reverse Nordics",null,"3 × 8–12"],["sup","Walking lunges",null,"3 × 12–15/leg"],["sup","Seated calf raises",null,"3 × 15–20"]]},
+    "5":{t:"Lower · Hinge",nocardio:true,rows:[WUG,["pow","KB swings + Cossacks",null,"3 × (10 + 5/side)"],["main","Romanian deadlift",null,"3–4 × 6–12"],["main","Bulgarian split squats",null,"2 × 6–12/leg"],["sup","Sissy squats",null,"3 × 8–15"],["sup","Hamstring curls",null,"3 × 8–12"],["sup","Walking lunges",null,"3 × 12–15/leg"],["sup","Seated calf raises",null,"3 × 15–20"]]},
     "6":OFF,
     "7":{t:"Upper · Rings",rows:[WUG,["skill","Ring muscle-ups",null,"3–5 × 1–3"],["skill","HSPU progression",null,"3 × 6–8"],["main","(W) Pull-ups",null,"3 × 6–10"],["main","(W) Dips",null,"3 × 6–10"],["sup","Ring rows",null,"3 × 10–12"],["sup","Push-ups",null,"3 × 8–12"],["sup","Ring pelican curls",null,"3 × 8–10"],["sup","Ring triceps extensions",null,"3 × 10–15"],["sup","Ring face pulls",null,"3 × 15–20"]]}
   };
@@ -236,7 +236,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   var fbMode=store("protocol-fb")==="functional"?"functional":"strength", hjI=parseInt(store("protocol-hj")||"0",10)%HJ.length||0;
   function FB(){
     if(fbMode==="functional"){var hj=HJ[hjI];return {t:"Full body · "+hj[0],alt:true,nocardio:true,rows:[WUG,["main",hj[0],null,hj[1]]].concat(hj[2].map(function(x){return ["emom",x,null,""];}))};}
-    return {t:"Full body · Rings + hinge",alt:true,nocardio:true,rows:[WUG,["pow","KB swings + Cossacks",null,"3 × (10 + 5/side)"],["skill","Ring muscle-ups",null,"3–5 × 1–3"],["main","Romanian deadlift",null,"3–4 × 6–12"],["main","Bulgarian split squats",null,"2 × 6–12/leg"],["sup","Nordic curls",null,"3 × 3–6"],["sup","Ring face pulls",null,"3 × 15–20"]]};
+    return {t:"Lower hinge + upper rings",alt:true,nocardio:true,rows:[WUG,["skill","Ring muscle-ups",null,"3–5 × 1–3"],["main","Bulgarian split squats",null,"2 × 6–12/leg"],["main","Pull-ups",null,"3 × 6–10"],["main","Romanian deadlift",null,"3–4 × 6–12"],["main","Dips",null,"3 × 6–10"],["sup","Sissy squats",null,"3 × 8–15"],["sup","Face pulls",null,"3 × 15–20"],["sup","Leg curls",null,"3 × 8–12"]]};
   }
   var DP3={"1":DPR["1"],"2":OFF,"3":DPR["3"],"5":FB};
   var SPLITS={
