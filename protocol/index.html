@@ -115,7 +115,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     ["Grip and hang",["Dead hangs","Farmers holds","Plate pinches"]],
     ["Skill and mobility",["Handstands","L-sit","Deep squat hold","Hip and shoulder mobility"]]
   ];
-  var WEEKS=12, DOW=["1","3","5","7","2"], DN={"1":"Squat","2":"Off day","3":"Iron","5":"Hinge","7":"Rings"}, ORDER=["1","3","5","7"];
+  var WEEKS=12, DOW, DN, ORDER;
   var FOCUS={strength:"Strength",size:"Size"};
   function phase(w){return (w===4||w===8)?"dl":w===12?"test":"build";}
   var RIR={1:3,2:2,3:1,5:3,6:2,7:1,9:3,10:2,11:1};
@@ -232,16 +232,26 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   ];
   var STRUCT="<b>Every session:</b> warm-up (the 10-min daily + dynamic stretching) → key lift(s) → support lift → finisher (the 5-min daily) → optional cardio → stretch (the 3-min daily).";
   var COMMON=["<b>Main lifts first:</b> nine fundamentals carry the program: bench, dips, row, back squat, BSS, OHP, pull-ups, RDL and Nordics. The 3-day uses its FB3 versions.","<b>Seasons:</b> 12 weeks. Each season sets a focus (strength or size) and three dailies: a 10-min one in the warm-up, a 5-min one as the finisher and a 3-min stretch to close.","<b>Back squat:</b> build up from 70–80 kg. Clean reps to depth before adding weight.","<b>Hamstrings:</b> never sprint on a Nordics day or the day after.","<b>Cardio:</b> optional at the end, 10–15 min, any style. No sprints on or after Nordics days, no swings on RDL days."];
+  // 3-day: Squat and Iron as in the 4-day, then a full-body day (rings + hinge), with a functional Hanjeano option
+  var fbMode=store("protocol-fb")==="functional"?"functional":"strength", hjI=parseInt(store("protocol-hj")||"0",10)%HJ.length||0;
+  function FB(){
+    if(fbMode==="functional"){var hj=HJ[hjI];return {t:"Full body · "+hj[0],alt:true,nocardio:true,rows:[WUG,["main",hj[0],null,hj[1]]].concat(hj[2].map(function(x){return ["emom",x,null,""];}))};}
+    return {t:"Full body · Rings + hinge",alt:true,nocardio:true,rows:[WUG,["pow","KB swings + Cossacks",null,"3 × (10 + 5/side)"],["skill","Ring muscle-ups",null,"3–5 × 1–3"],["main","Romanian deadlift",null,"3–4 × 6–12"],["main","Bulgarian split squats",null,"2 × 6–12/leg"],["sup","Nordic curls",null,"3 × 3–6"],["sup","Ring face pulls",null,"3 × 15–20"]]};
+  }
+  var DP3={"1":DPR["1"],"2":OFF,"3":DPR["3"],"5":FB};
   var SPLITS={
-    formula:{name:"The Protocol",sub:"hybrid",D:DPR,
+    four:{name:"4-day",sub:"hybrid",D:DPR,dow:["1","3","5","7","2"],dn:{"1":"Squat","2":"Off day","3":"Iron","5":"Hinge","7":"Rings"},order:["1","3","5","7"],
       lede:"Hybrid: two lower days, an iron day and a rings day, with HIIT or sport and HM21 in between.",
+      week:[],note:"",princ:[]},
+    three:{name:"3-day",sub:"hybrid · busy weeks",D:DP3,dow:["1","3","5","2"],dn:{"1":"Squat","2":"Off day","3":"Iron","5":"Full body"},order:["1","3","5"],
+      lede:"Busy weeks: squat, iron and a full-body rings + hinge day, with HIIT or sport and HM21 in between.",
       week:[],note:"",princ:[]}
   };
 
 
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-  var sp="formula";
+  var sp=store("protocol-mode")==="three"?"three":"four"; DOW=SPLITS[sp].dow; DN=SPLITS[sp].dn; ORDER=SPLITS[sp].order;
   var wk=1;
   var day=store("protocol-session"); if(DOW.indexOf(day)<0) day="1";
   var D=SPLITS[sp].D, lastC=null;
@@ -287,7 +297,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   }
   function dayObj(d){return typeof D[d]==="function"?D[d](wk):D[d];}
   function renderSplit(){
-    var S=SPLITS[sp]; D=S.D; document.getElementById("splitWrap").hidden=Object.keys(SPLITS).length<2;
+    var S=SPLITS[sp]; D=S.D; DOW=S.dow; DN=S.dn; ORDER=S.order; if(DOW.indexOf(day)<0) day="1"; document.getElementById("splitWrap").hidden=Object.keys(SPLITS).length<2;
     document.getElementById("splits").innerHTML=Object.keys(SPLITS).map(function(k){return '<button class="pill" data-s="'+k+'" aria-pressed="'+(k===sp)+'">'+SPLITS[k].name+'</button>';}).join("");
     document.getElementById("sub").textContent=S.sub;
     document.getElementById("lede").textContent=S.lede;
@@ -301,7 +311,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     document.getElementById("weeks").innerHTML=h;
     h="";DOW.forEach(function(d){h+='<button class="pill" data-d="'+d+'" aria-pressed="'+(d===day)+'" title="'+esc(dayObj(d).t)+'">'+DN[d]+'</button>';});
     document.getElementById("days").innerHTML=h;
-    var last=store("protocol-last"), nx=ORDER[(ORDER.indexOf(last)+1)%4];
+    var last=store("protocol-last-"+sp), nx=ORDER[(ORDER.indexOf(last)+1)%ORDER.length];
     document.getElementById("nextUp").textContent="Next up: "+DN[nx];
   }
   function pool(){
@@ -319,11 +329,13 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   }
   function renderSession(){
     var s=dayObj(day), p=phase(wk);
-    var h='<div class="eyebrow">'+(ORDER.indexOf(day)>=0?'Session '+(ORDER.indexOf(day)+1)+' of 4':'Between sessions')+'</div><h2>'+esc(s.t)+'</h2><div class="meta">';
+    var h='<div class="eyebrow">'+(ORDER.indexOf(day)>=0?'Session '+(ORDER.indexOf(day)+1)+' of '+ORDER.length:'Between sessions')+'</div><h2>'+esc(s.t)+'</h2><div class="meta">';
     if(p==="dl")h+='<span class="chip dl">Deload</span>'; if(p==="test")h+='<span class="chip top">Test week</span>';
     h+='</div>';
+    if(s.alt){
+      h+='<div class="row" style="margin:8px 0 4px"><button class="pill" data-fb="strength" aria-pressed="'+(fbMode==="strength")+'">Strength</button><button class="pill" data-fb="functional" aria-pressed="'+(fbMode==="functional")+'">Functional</button>'+(fbMode==="functional"?'<button class="pill" id="hjNext">Another Hanjeano</button>':'')+'</div>';
+    }
     if(s.rows){
-      
       s.rows.forEach(function(r){h+=exRow(r[0],r[1],rxFor(r));});
       if(!s.nocardio)h+='<div id="fin"></div><div class="row" style="margin:10px 0"><button class="pill" id="finBtn">Add cardio</button><button class="pill" id="finHide" hidden>Remove</button></div>';
     } else {
@@ -332,6 +344,8 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     document.getElementById("session").innerHTML=h;
     var b=document.getElementById("finBtn");
     if(b){b.onclick=finisher;document.getElementById("finHide").onclick=renderSession;}
+    Array.prototype.forEach.call(document.querySelectorAll("[data-fb]"),function(x){x.onclick=function(){fbMode=x.dataset.fb;store("protocol-fb",fbMode);renderPickers();renderSession();};});
+    var hn=document.getElementById("hjNext"); if(hn) hn.onclick=function(){hjI=(hjI+1)%HJ.length;store("protocol-hj",String(hjI));renderPickers();renderSession();};
   }
   function renderProg(){
     var h='<tr><th>Week</th><th>Focus</th></tr>';
@@ -342,9 +356,9 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
       :"Size focus: straight sets of 8–12 with shorter rests. When every set hits 12, add load next time.";
     if(document.getElementById("menu")) document.getElementById("menu").innerHTML='<tr><th>Area</th><th>Options</th></tr>'+MENU.concat([["Stretches (3-min)",STRETCH[0][1]]]).map(function(m){return '<tr><td>'+esc(m[0])+'</td><td>'+esc(m[1].join(", "))+'</td></tr>';}).join("");
   }
-  document.getElementById("splits").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;sp=b.dataset.s;store("formula-mode",sp);renderSeason();renderSplit();renderPickers();renderSession();});
+  document.getElementById("splits").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;sp=b.dataset.s;store("protocol-mode",sp);renderSeason();renderSplit();renderPickers();renderSession();});
   document.getElementById("weeks").addEventListener("click",function(e){var b=e.target.closest("[data-w]");if(!b)return;wk=+b.dataset.w;store("season-week",String(wk));renderSeason();renderPickers();renderSession();});
-  document.getElementById("days").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;day=b.dataset.d;store("protocol-session",day);if(ORDER.indexOf(day)>=0)store("protocol-last",day);renderPickers();renderSession();});
+  document.getElementById("days").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;day=b.dataset.d;store("protocol-session",day);if(ORDER.indexOf(day)>=0)store("protocol-last-"+sp,day);renderPickers();renderSession();});
   renderSeason();renderSplit();renderPickers();renderSession();renderProg();
 })();
 </script>
