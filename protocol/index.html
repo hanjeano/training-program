@@ -92,8 +92,9 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     <div id="splitWrap"><div class="eyebrow">Mode</div>
     <div class="row" id="splits" style="margin-bottom:4px"></div></div>
     <div id="weeks" style="display:none"></div>
-    <div class="eyebrow">Day</div>
+    <div class="eyebrow">Session</div>
     <div class="row" id="days"></div>
+    <div class="note" id="nextUp"></div>
   </section>
 
   <article class="card" id="session" aria-live="polite"></article>
@@ -114,7 +115,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     ["Grip and hang",["Dead hangs","Farmers holds","Plate pinches"]],
     ["Skill and mobility",["Handstands","L-sit","Deep squat hold","Hip and shoulder mobility"]]
   ];
-  var WEEKS=12, DOW=["1","2","3","4","5","6","7"], DN={"1":"Mon","2":"Tue","3":"Wed","4":"Thu","5":"Fri","6":"Sat","7":"Sun"};
+  var WEEKS=12, DOW=["1","3","5","7","2"], DN={"1":"Squat","2":"Off day","3":"Iron","5":"Hinge","7":"Rings"}, ORDER=["1","3","5","7"];
   var FOCUS={strength:"Strength",size:"Size"};
   function phase(w){return (w===4||w===8)?"dl":w===12?"test":"build";}
   var RIR={1:3,2:2,3:1,5:3,6:2,7:1,9:3,10:2,11:1};
@@ -242,7 +243,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
   var sp="formula";
   var wk=1;
-  var day=store("fb-day"); if(DOW.indexOf(day)<0) day="1";
+  var day=store("protocol-session"); if(DOW.indexOf(day)<0) day="1";
   var D=SPLITS[sp].D, lastC=null;
   var ALL=[]; MENU.forEach(function(m){ALL=ALL.concat(m[1]);});
   var ALLS=STRETCH[0][1];
@@ -300,6 +301,8 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     document.getElementById("weeks").innerHTML=h;
     h="";DOW.forEach(function(d){h+='<button class="pill" data-d="'+d+'" aria-pressed="'+(d===day)+'" title="'+esc(dayObj(d).t)+'">'+DN[d]+'</button>';});
     document.getElementById("days").innerHTML=h;
+    var last=store("protocol-last"), nx=ORDER[(ORDER.indexOf(last)+1)%4];
+    document.getElementById("nextUp").textContent="Next up: "+DN[nx];
   }
   function pool(){
     var ban=(SAFE[sp]&&SAFE[sp][day])||"";
@@ -316,7 +319,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   }
   function renderSession(){
     var s=dayObj(day), p=phase(wk);
-    var h='<div class="eyebrow">'+DN[day]+'</div><h2>'+esc(s.t)+'</h2><div class="meta">';
+    var h='<div class="eyebrow">'+(ORDER.indexOf(day)>=0?'Session '+(ORDER.indexOf(day)+1)+' of 4':'Between sessions')+'</div><h2>'+esc(s.t)+'</h2><div class="meta">';
     if(p==="dl")h+='<span class="chip dl">Deload</span>'; if(p==="test")h+='<span class="chip top">Test week</span>';
     h+='</div>';
     if(s.rows){
@@ -341,7 +344,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   }
   document.getElementById("splits").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;sp=b.dataset.s;store("formula-mode",sp);renderSeason();renderSplit();renderPickers();renderSession();});
   document.getElementById("weeks").addEventListener("click",function(e){var b=e.target.closest("[data-w]");if(!b)return;wk=+b.dataset.w;store("season-week",String(wk));renderSeason();renderPickers();renderSession();});
-  document.getElementById("days").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;day=b.dataset.d;store("fb-day",day);renderPickers();renderSession();});
+  document.getElementById("days").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;day=b.dataset.d;store("protocol-session",day);if(ORDER.indexOf(day)>=0)store("protocol-last",day);renderPickers();renderSession();});
   renderSeason();renderSplit();renderPickers();renderSession();renderProg();
 })();
 </script>
