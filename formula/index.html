@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Formula · My Training Program</title>
-<meta name="description" content="The Formula: two ring days of weighted calisthenics, one alternating leg day, cardio and tennis. 12-week seasons.">
+<meta name="description" content="The Formula: two ring days of weighted calisthenics, one leg day, cardio and tennis.">
 <meta name="theme-color" content="#F5F2F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#151213" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -82,7 +82,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
 <body>
 <div class="wrap">
   <header class="head">
-    <div class="eyebrow"><a href="../">My Training Program</a> · 12-week seasons · <span id="sub"></span></div>
+    <div class="eyebrow"><a href="../">My Training Program</a> · <span id="sub"></span></div>
     <h1>The Formula</h1>
     <p class="lede"><span id="lede"></span></p>
   </header>
@@ -91,9 +91,8 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   <section class="card picker" aria-label="Choose a session">
     <div id="splitWrap"><div class="eyebrow">Mode</div>
     <div class="row" id="splits" style="margin-bottom:4px"></div></div>
-    <div class="eyebrow">Week</div>
-    <div class="row" id="weeks"></div>
-    <div class="eyebrow" style="margin-top:4px">Day</div>
+    <div id="weeks" style="display:none"></div>
+    <div class="eyebrow">Day</div>
     <div class="row" id="days"></div>
   </section>
 
@@ -232,7 +231,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
   var sp="formula";
-  var wk=parseInt(store("season-week")||store("alg-week"),10); if(!(wk>=1&&wk<=WEEKS)) wk=1;
+  var wk=1;
   var day=store("fb-day"); if(DOW.indexOf(day)<0) day="1";
   var D=SPLITS[sp].D, lastC=null;
   var ALL=[]; MENU.forEach(function(m){ALL=ALL.concat(m[1]);});
@@ -307,11 +306,11 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   }
   function renderSession(){
     var s=dayObj(day), p=phase(wk);
-    var h='<div class="eyebrow">Week '+wk+' · '+DN[day]+'</div><h2>'+esc(s.t)+'</h2><div class="meta">';
+    var h='<div class="eyebrow">'+DN[day]+'</div><h2>'+esc(s.t)+'</h2><div class="meta">';
     if(p==="dl")h+='<span class="chip dl">Deload</span>'; if(p==="test")h+='<span class="chip top">Test week</span>';
-    h+='<span class="chip">'+SPLITS[sp].name+'</span></div>';
+    h+='</div>';
     if(s.rows){
-      h+='<div class="effort">'+esc(effort(wk))+'</div>';
+      
       s.rows.forEach(function(r){h+=exRow(r[0],r[1],rxFor(r));});
       if(!s.nocardio)h+='<div id="fin"></div><div class="row" style="margin:10px 0"><button class="pill" id="finBtn">Add cardio</button><button class="pill" id="finHide" hidden>Remove</button></div>';
     } else {
