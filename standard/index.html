@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Standard · My Training Program</title>
+<meta name="description" content="The Standard: legs, chest and back, shoulders and arms, with a swim, a ride and a run.">
+<meta name="theme-color" content="#F5F3F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Training">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon.svg">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: day picker, then one session card. */
+:root{
+  --bg:#F5F3F0; --surface:#FFFFFF; --ink:#211A1C; --muted:#665C5F; --line:#E0D8DA;
+  --acc:#B03A0B; --acc-bg:#FBE8DD; --main:#2457C5; --main-bg:#E3EBFA; --pow:#A9471A; --pow-bg:#F8E6DA;
+  --dl-bg:#E4E9EE; --top:#B3261E; --top-bg:#F7E1DF; --run:#1F6F5C; --run-bg:#DDF1EA;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#151311; --surface:#1E1A1B; --ink:#EEE7E9; --muted:#AEA2A6; --line:#352D30;
+  --acc:#F28A55; --acc-bg:#3A2316; --main:#86A6F2; --main-bg:#1E2944; --pow:#F09A62; --pow-bg:#3A2416;
+  --dl-bg:#24303A; --top:#F2918A; --top-bg:#3D1F1D; --run:#6FD3B5; --run-bg:#16352C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#151311; --surface:#1E1A1B; --ink:#EEE7E9; --muted:#AEA2A6; --line:#352D30;
+  --acc:#F28A55; --acc-bg:#3A2316; --main:#86A6F2; --main-bg:#1E2944; --pow:#F09A62; --pow-bg:#3A2416;
+  --dl-bg:#24303A; --top:#F2918A; --top-bg:#3D1F1D; --run:#6FD3B5; --run-bg:#16352C; color-scheme:dark}
+body{margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:24px 56px;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:.01em;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:2.6rem} h2{font-size:1.55rem} h3{font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.eyebrow a,.lede a,.note a{color:inherit;text-underline-offset:3px}
+.head{border-bottom:2px solid var(--ink);padding-bottom:14px;display:flex;flex-direction:column;gap:6px}
+.lede{margin:0;color:var(--muted);max-width:65ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.picker{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+.pill{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-height:40px;padding:0 11px;font-weight:600}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill.wdl{background:var(--dl-bg)} .pill.wtop{background:var(--top-bg);color:var(--top)}
+.pill.wdl[aria-pressed="true"],.pill.wtop[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.pill:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.chip{font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.chip.acc{background:var(--acc-bg);color:var(--acc);border-color:transparent}
+.chip.dl{background:var(--dl-bg);color:var(--ink);border-color:transparent}
+.chip.top{background:var(--top-bg);color:var(--top);border-color:transparent}
+.chip.run{background:var(--run-bg);color:var(--run);border-color:transparent}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.ex:first-of-type{border-top:0}
+.nm{font-weight:600}
+.rx{font-family:var(--f-num);font-size:.8rem;color:var(--muted);text-align:right;white-space:pre;font-variant-numeric:tabular-nums}
+.sub{grid-column:1 / -1;font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:4px;margin-right:6px;vertical-align:2px}
+.t-main{background:var(--main-bg);color:var(--main)} .t-pow{background:var(--pow-bg);color:var(--pow)} .t-acc{background:var(--bg);color:var(--muted)} .t-skill{background:var(--acc-bg);color:var(--acc)} .t-ss1,.t-ss2,.t-ss3{background:var(--main-bg);color:var(--main)} .t-ss4{background:var(--pow-bg);color:var(--pow)} .t-run{background:var(--run-bg);color:var(--run)} .t-sup{background:var(--main-bg);color:var(--main);opacity:.8} .t-daily{background:var(--acc-bg);color:var(--acc)} .t-opt{background:var(--bg);color:var(--muted);border:1px dashed var(--line)} .t-mob{background:var(--run-bg);color:var(--run)} .t-emom{background:var(--run-bg);color:var(--run)}
+.season{display:flex;flex-direction:column;gap:4px;border-color:var(--acc)} .dailies{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.pickd{display:flex;align-items:center;gap:8px;flex-wrap:wrap} .pickd .tag{min-width:7.2em;text-align:center;margin-right:0} .pickd select{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px;flex:1;min-width:0}
+ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.note{font-size:.88rem;color:var(--muted);margin:0}
+.effort{margin:10px 0 6px;padding:10px 12px;border-radius:8px;background:var(--bg);font-size:.92rem}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.rules ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:.95rem}
+.tbl{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:6px 8px 6px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-top:0}
+tr.dl td{background:var(--dl-bg)} tr.top td{background:var(--top-bg)}
+td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div class="eyebrow"><a href="../">My Training Program</a> · long-term</div>
+    <h1>The Standard</h1>
+    <p class="lede">Legs, chest and back, shoulders and arms, with a swim, a ride and a run in between.</p>
+  </header>
+
+  <section class="card picker" aria-label="Choose a day">
+    <div class="eyebrow">Day</div>
+    <div class="row" id="days"></div>
+  </section>
+
+  <article class="card" id="session" aria-live="polite"></article>
+</div>
+<script>
+(function(){
+  // Exercises and order follow The Standard table in Notion (Training Split).
+  // rows: [tag, name, sets x reps]
+  var WU=["acc","Jump rope, bike or rower + dynamic stretching","7–10 min"], HM21=["mob","HM21: handstands + mobility","21 min"];
+  var LBL={acc:"warm-up",pow:"primer",skill:"skill",main:"key",sup:"support",opt:"core",run:"cardio",mob:"mobility"};
+  var DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  var WEEK=[
+    {t:"Legs",rows:[WU,["pow","Box jumps + KB swings","3 × (3 + 5)"],["main","Back squat","3–4 × 6–12"],["main","Romanian deadlift","3–4 × 6–12"],["sup","Nordic curls","3 × 3–6"],["sup","Leg extensions","2–3 × 12–15"],["sup","Lunges or Bulgarian split squats","2 × 6–12/leg"],["sup","Calf raises","3 × 10–15"]]},
+    {t:"Swim",rows:[["run","Swim or run",""],HM21]},
+    {t:"Chest & Back",rows:[WU,["skill","Ring muscle-ups","3–5 × 1–3"],["main","(W) Pull-ups","3 × 6–10"],["main","(W) Dips","3 × 6–10"],["main","Row","3 × 8–10"],["main","Bench press","3 × 8–10"],["sup","Face pulls","3 × 15–20"],["opt","Leg raises","3 × 8–15"]]},
+    {t:"Cycle",rows:[["run","Cycle or run",""],HM21]},
+    {t:"Shoulders & Arms",rows:[WU,["skill","Handstand push-ups","3 × 3–8"],["main","Overhead press","3 × 6–8"],["sup","Lateral raises","3 × 12–15"],["sup","Rear-delt flyes","3 × 15–20"],["sup","Triceps extensions","3 × 10–15"],["sup","Bicep curls","3 × 8–12"],["sup","Triceps push-downs","3 × 12–15"],["sup","Preacher curls","3 × 8–12"],["opt","Hyperextensions","3 × 10–20"],["opt","Obliques","3 × 10–15/side"]]},
+    {t:"Run",rows:[["run","Run","10–15 km"],HM21]},
+    {t:"Rest",text:"Full rest day."}
+  ];
+  var today=(new Date().getDay()+6)%7, day=today; // opens on today
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function render(){
+    document.getElementById("days").innerHTML=DN.map(function(n,i){return '<button class="pill" data-d="'+i+'" aria-pressed="'+(i===day)+'" title="'+esc(WEEK[i].t)+'">'+n+'</button>';}).join("");
+    var s=WEEK[day];
+    document.getElementById("session").innerHTML='<div class="eyebrow">'+DN[day]+(day===today?" · today":"")+'</div><h2 style="margin:4px 0 8px">'+esc(s.t)+'</h2>'+
+      (s.text?'<p>'+esc(s.text)+'</p>':s.rows.map(function(r){return '<div class="ex"><div class="nm"><span class="tag t-'+r[0]+'">'+LBL[r[0]]+'</span>'+esc(r[1])+'</div><div class="rx">'+esc(r[2])+'</div></div>';}).join(""));
+  }
+  document.getElementById("days").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;day=+b.dataset.d;render();var n=document.querySelector('[data-d="'+day+'"]');if(n)n.focus();});
+  render();
+})();
+</script>
+</body>
+</html>
