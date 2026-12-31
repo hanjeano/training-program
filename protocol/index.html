@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Protocol · My Training Program</title>
-<meta name="description" content="The Protocol: lower, iron, lower, rings. 12-week seasons.">
+<meta name="description" content="The Protocol: lower, iron, lower, rings.">
 <meta name="theme-color" content="#F5F2F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#151213" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -82,7 +82,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
 <body>
 <div class="wrap">
   <header class="head">
-    <div class="eyebrow"><a href="../">My Training Program</a> · 12-week seasons · <span id="sub"></span></div>
+    <div class="eyebrow"><a href="../">My Training Program</a> · <span id="sub"></span></div>
     <h1>The Protocol</h1>
     <p class="lede"><span id="lede"></span></p>
   </header>
@@ -91,9 +91,8 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   <section class="card picker" aria-label="Choose a session">
     <div id="splitWrap"><div class="eyebrow">Mode</div>
     <div class="row" id="splits" style="margin-bottom:4px"></div></div>
-    <div class="eyebrow">Week</div>
-    <div class="row" id="weeks"></div>
-    <div class="eyebrow" style="margin-top:4px">Day</div>
+    <div id="weeks" style="display:none"></div>
+    <div class="eyebrow">Day</div>
     <div class="row" id="days"></div>
   </section>
 
@@ -192,15 +191,15 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
     "7":{t:"Rest",text:"Full rest day."}
   };
   var WUG=["acc","Jump rope, bike or rower + dynamic stretching",null,"7–10 min"];
-  var DAILY=["mob","Daily: handstands + mobility",null,"10 min"];
+  var OFF={t:"HIIT or sport + HM21",extra:[["run","HIIT or sport",""],["mob","HM21: handstands + mobility","21 min"]],text:""};
   var DPR={
-    "1":{t:"Lower · Squat",rows:[WUG,["pow","Box jumps + Cossacks",null,"3 × (3 + 5/side)"],["main","Back squat",null,"2–3 × 8–15"],["main","Pistols",null,"3 × 6–8/leg"],["sup","Hyperextensions",null,"2–3 × 10–20"],["sup","Hamstring curls",null,"2–3 × 10–12"],["sup","Sissy squats",null,"2–3 × 10–15"],["sup","Standing calf raises",null,"3 × 10–12"],DAILY]},
-    "2":{t:"HIIT + core",extra:[["run","Norwegian 4×4","35 min"],["mob","HM21","21 min"],["mob","Daily: handstands + mobility","10 min"]],text:""},
-    "3":{t:"Iron",rows:[WUG,["skill","Bar muscle-ups",null,"3–5 × 1–3"],["main","BB overhead press",4],["main","Chin-ups",4],["main","Bench press",4],["main","BB row",4],["sup","Triceps push-downs",null,"2–3 × 10–15"],["sup","Preacher curls",null,"2–3 × 10–12"],["sup","Lateral raises",null,"2–3 × 12–15"],["sup","Rear-delt flyes",null,"2–3 × 12–15"],DAILY]},
-    "4":{t:"Long run + core",extra:[["run","Long run or cycle","45–60 min"],["mob","HM21","21 min"],["mob","Daily: handstands + mobility","10 min"]],text:""},
-    "5":{t:"Lower · Hinge",rows:[WUG,["pow","KB swings + Cossacks",null,"3 × (10 + 5/side)"],["main","RDL",null,"3 × 8–12"],["sup","Bulgarian split squats",null,"2–3 × 8–12/leg"],["sup","Nordic curls",null,"2–3 × 3–6"],["sup","Reverse Nordics",null,"2–3 × 6–10"],["sup","Walking lunges",null,"2–3 × 10–12/leg"],["sup","Seated calf raises",null,"3 × 15–20"],DAILY]},
-    "6":{t:"Rest or sport",extra:[["mob","Daily: handstands + mobility","10 min"]],text:"Rest, or tennis or golf."},
-    "7":{t:"Rings",rows:[WUG,["skill","Ring muscle-ups",null,"3–5 × 1–3"],["skill","HSPU progression",null,"3 × 3–8"],["main","Wtd pull-ups",4],["main","Wtd dips",4],["sup","Ring rows",null,"2–3 × 8–12"],["sup","Push-ups",null,"2–3 × 8–15"],["sup","Pelican curls",null,"2–3 × 6–10"],["sup","Ring triceps extensions",null,"2–3 × 8–12"],["sup","Ring face pulls",null,"2–3 × 12–15"],["sup","Lateral raises",null,"2–3 × 12–15"],DAILY]}
+    "1":{t:"Lower · Squat",nocardio:true,rows:[WUG,["pow","Box jumps + Cossacks",null,"3 × (3 + 5/side)"],["main","Back squat",null,"3–4 × 6–12"],["skill","Pistols",null,"3 × 6–8/leg"],["sup","Hyperextensions",null,"3 × 10–20"],["sup","Hamstring curls",null,"3 × 8–12"],["sup","Sissy squats",null,"3 × 8–15"],["sup","Standing calf raises",null,"3 × 10–12"]]},
+    "2":OFF,
+    "3":{t:"Upper · Iron",rows:[WUG,["skill","Bar muscle-ups",null,"3–5 × 1–3"],["main","Overhead press",null,"3 × 6–8"],["main","Chin-ups",null,"3 × 8–10"],["main","Bench press",null,"3 × 8–10"],["main","Row",null,"3 × 8–10"],["sup","Triceps push-downs",null,"3 × 12–15"],["sup","Preacher curls",null,"3 × 8–12"],["sup","Lateral raises",null,"3 × 12–15"],["sup","Rear-delt flyes",null,"3 × 15–20"]]},
+    "4":OFF,
+    "5":{t:"Lower · Hinge",nocardio:true,rows:[WUG,["pow","KB swings + Cossacks",null,"3 × (10 + 5/side)"],["main","Romanian deadlift",null,"3–4 × 6–12"],["main","Bulgarian split squats",null,"2 × 6–12/leg"],["sup","Nordic curls",null,"3 × 3–6"],["sup","Reverse Nordics",null,"3 × 8–12"],["sup","Walking lunges",null,"3 × 12–15/leg"],["sup","Seated calf raises",null,"3 × 15–20"]]},
+    "6":OFF,
+    "7":{t:"Upper · Rings",rows:[WUG,["skill","Ring muscle-ups",null,"3–5 × 1–3"],["skill","HSPU progression",null,"3 × 6–8"],["main","(W) Pull-ups",null,"3 × 6–10"],["main","(W) Dips",null,"3 × 6–10"],["sup","Ring rows",null,"3 × 10–12"],["sup","Push-ups",null,"3 × 8–12"],["sup","Ring pelican curls",null,"3 × 8–10"],["sup","Ring triceps extensions",null,"3 × 10–15"],["sup","Ring face pulls",null,"3 × 15–20"]]}
   };
 
   var SAFE={formula:{"5":"sh"}};
@@ -234,7 +233,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   var COMMON=["<b>Main lifts first:</b> nine fundamentals carry the program: bench, dips, row, back squat, BSS, OHP, pull-ups, RDL and Nordics. The 3-day uses its FB3 versions.","<b>Seasons:</b> 12 weeks. Each season sets a focus (strength or size) and three dailies: a 10-min one in the warm-up, a 5-min one as the finisher and a 3-min stretch to close.","<b>Back squat:</b> build up from 70–80 kg. Clean reps to depth before adding weight.","<b>Hamstrings:</b> never sprint on a Nordics day or the day after.","<b>Cardio:</b> optional at the end, 10–15 min, any style. No sprints on or after Nordics days, no swings on RDL days."];
   var SPLITS={
     formula:{name:"The Protocol",sub:"hybrid",D:DPR,
-      lede:"Hybrid: two lower days, an iron day and a rings day, with HIIT, a long run and daily handstands and mobility.",
+      lede:"Hybrid: two lower days, an iron day and a rings day, with HIIT or sport and HM21 in between.",
       week:[],note:"",princ:[]}
   };
 
@@ -242,7 +241,7 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
   var sp="formula";
-  var wk=parseInt(store("season-week")||store("alg-week"),10); if(!(wk>=1&&wk<=WEEKS)) wk=1;
+  var wk=1;
   var day=store("fb-day"); if(DOW.indexOf(day)<0) day="1";
   var D=SPLITS[sp].D, lastC=null;
   var ALL=[]; MENU.forEach(function(m){ALL=ALL.concat(m[1]);});
@@ -317,13 +316,13 @@ td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:no
   }
   function renderSession(){
     var s=dayObj(day), p=phase(wk);
-    var h='<div class="eyebrow">Week '+wk+' · '+DN[day]+'</div><h2>'+esc(s.t)+'</h2><div class="meta">';
+    var h='<div class="eyebrow">'+DN[day]+'</div><h2>'+esc(s.t)+'</h2><div class="meta">';
     if(p==="dl")h+='<span class="chip dl">Deload</span>'; if(p==="test")h+='<span class="chip top">Test week</span>';
-    h+='<span class="chip">'+SPLITS[sp].name+'</span></div>';
+    h+='</div>';
     if(s.rows){
-      h+='<div class="effort">'+esc(effort(wk))+'</div>';
+      
       s.rows.forEach(function(r){h+=exRow(r[0],r[1],rxFor(r));});
-      h+='<div id="fin"></div><div class="row" style="margin:10px 0"><button class="pill" id="finBtn">Add cardio</button><button class="pill" id="finHide" hidden>Remove</button></div>';
+      if(!s.nocardio)h+='<div id="fin"></div><div class="row" style="margin:10px 0"><button class="pill" id="finBtn">Add cardio</button><button class="pill" id="finHide" hidden>Remove</button></div>';
     } else {
       h+=(s.text?'<p>'+esc(s.text)+'</p>':'')+(s.extra||[]).map(function(x){return exRow(x[0],x[1],x[2]);}).join("");
     }
